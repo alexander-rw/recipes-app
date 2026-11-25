@@ -21,6 +21,7 @@ import {
 import { alpha } from "@mui/material/styles";
 import { Place, PlaceType, Region } from "../../types/Place";
 import type { MapBounds } from "./PlacesMap";
+import { DAY_NAMES, hoursSummary, isOpenAt, weekHours } from "./openingHours";
 import { placeEmoji, PRICE_HINTS, priceLabel, TYPE_COLORS, TYPE_LABELS, typeColor } from "./placeStyle";
 
 // The map library is big, so it only downloads when this tab is opened
@@ -43,6 +44,14 @@ const TYPE_FILTERS: { value: TypeFilter; label: string; types?: PlaceType[] }[] 
 
 const REGIONS: Region[] = ["Central", "North", "East", "South", "West"];
 const PRICES = [1, 2, 3, 4];
+
+// "Open now", or open at a chosen day and time
+type OpenFilter = "any" | "now" | "at";
+
+const minutesOf = (time: string) => {
+  const [h, m] = time.split(":").map(Number);
+  return h * 60 + (m || 0);
+};
 
 type Sort = "newest" | "name" | "nearest" | "cheapest";
 
@@ -71,12 +80,14 @@ const mapsLink = (place: Place) => `https://maps.google.com/?cid=${place.id}`;
 interface CardProps {
   place: Place;
   distance?: number;
+  now: Date;
   selected: boolean;
   onSelect: () => void;
 }
 
-const PlaceCard = ({ place, distance, selected, onSelect }: CardProps) => {
+const PlaceCard = ({ place, distance, now, selected, onSelect }: CardProps) => {
   const color = typeColor(place);
+  const hours = hoursSummary(place, now);
   return (
     <Card
       variant="outlined"
@@ -130,6 +141,13 @@ const PlaceCard = ({ place, distance, selected, onSelect }: CardProps) => {
           {place.address && (
             <Typography variant="body2" color="text.secondary" sx={{ opacity: 0.8 }}>{place.address}</Typography>
           )}
+          {hours && (
+            <Tooltip title={<Box component="span" sx={{ whiteSpace: "pre-line" }}>{weekHours(place).join("\n")}</Box>}>
+              <Typography variant="body2" sx={{ mt: 0.5, color: hours.startsWith("Open") ? "success.dark" : "text.secondary" }}>
+                🕒 {hours}
+              </Typography>
+            </Tooltip>
+          )}
           {place.note && <Typography variant="body2" sx={{ mt: 1 }}>{place.note}</Typography>}
         </CardContent>
       </CardActionArea>
@@ -156,6 +174,15 @@ export const PlacesView = () => {
   // "Only places in the map view": the list follows the map as it's moved
   const [inView, setInView] = useState(false);
   const [bounds, setBounds] = useState<MapBounds | null>(null);
+  const [openFilter, setOpenFilter] = useState<OpenFilter>("any");
+  const [openDay, setOpenDay] = useState(() => new Date().getDay());
+  const [openTime, setOpenTime] = useState("19:00");
+  // The time now, for "Open now", ticking over each minute
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 60 * 1000);
+    return () => clearInterval(timer);
+  }, []);
   // Only scroll the list when a pin is clicked, not when a card is
   const scrollToCard = useRef(false);
 
@@ -189,11 +216,16 @@ export const PlacesView = () => {
   const results = useMemo(() => {
     const words = normalise(search).split(/\s+/).filter(Boolean);
     const types = TYPE_FILTERS.find(f => f.value === typeFilter)?.types;
+    const openCheck: ((place: Place) => boolean) | null =
+      openFilter === "now" ? place => isOpenAt(place, now.getDay(), now.getHours() * 60 + now.getMinutes()) === true
+        : openFilter === "at" ? place => isOpenAt(place, openDay, minutesOf(openTime)) === true
+          : null;
     const matching = indexed
       .filter(({ place, text }) =>
         (!types || (place.type != null && types.includes(place.type))) &&
         (!region || place.region === region) &&
         (prices.length === 0 || (place.price != null && prices.includes(place.price))) &&
+        (!openCheck || openCheck(place)) &&
         words.every(word => text.includes(word)))
       .map(({ place }) => ({ place, distance: here ? distanceKm(here, place) : undefined }));
 
@@ -202,7 +234,7 @@ export const PlacesView = () => {
     if (sort === "cheapest") return matching.sort((a, b) => (a.place.price ?? 5) - (b.place.price ?? 5));
     // The list comes newest first
     return matching;
-  }, [indexed, search, typeFilter, region, prices, sort, here]);
+  }, [indexed, search, typeFilter, region, prices, openFilter, openDay, openTime, now, sort, here]);
 
   // The map shows every place that matches the filters; the list can be narrowed to the ones in view
   const resultPlaces = useMemo(() => results.map(r => r.place), [results]);
@@ -225,13 +257,16 @@ export const PlacesView = () => {
     document.getElementById(`place-${selectedId}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [selectedId]);
 
-  const isFiltered = search !== "" || typeFilter !== "all" || region !== "" || prices.length > 0;
+  const isFiltered = search !== "" || typeFilter !== "all" || region !== "" || prices.length > 0 || openFilter !== "any";
   const clearFilters = () => {
     setSearch("");
     setTypeFilter("all");
     setRegion("");
     setPrices([]);
+    setOpenFilter("any");
   };
+
+  const noHoursCount = places?.filter(p => !p.hours).length ?? 0;
 
   if (loadFailed) {
     return (
@@ -319,6 +354,49 @@ export const PlacesView = () => {
                 </ToggleButton>
               ))}
             </ToggleButtonGroup>
+            <Stack direction="row" spacing={1}>
+              <TextField
+                select
+                size="small"
+                color="secondary"
+                label="Open"
+                value={openFilter}
+                onChange={e => setOpenFilter(e.target.value as OpenFilter)}
+                sx={{ minWidth: 130 }}
+              >
+                <MenuItem value="any">Any time</MenuItem>
+                <MenuItem value="now">Open now</MenuItem>
+                <MenuItem value="at">Open at…</MenuItem>
+              </TextField>
+              {openFilter === "at" && (
+                <>
+                  <TextField
+                    select
+                    size="small"
+                    color="secondary"
+                    label="Day"
+                    value={openDay}
+                    onChange={e => setOpenDay(Number(e.target.value))}
+                    sx={{ minWidth: 130 }}
+                  >
+                    {[1, 2, 3, 4, 5, 6, 0].map(day => (
+                      <MenuItem value={day} key={day}>{day === now.getDay() ? `Today (${DAY_NAMES[day]})` : DAY_NAMES[day]}</MenuItem>
+                    ))}
+                  </TextField>
+                  <TextField
+                    type="time"
+                    size="small"
+                    color="secondary"
+                    label="Time"
+                    value={openTime}
+                    onChange={e => e.target.value && setOpenTime(e.target.value)}
+                    inputProps={{ step: 900 }}
+                    InputLabelProps={{ shrink: true }}
+                    sx={{ width: 120 }}
+                  />
+                </>
+              )}
+            </Stack>
           </Stack>
           <Stack direction="row" spacing={1} alignItems="center" sx={{ flexWrap: "wrap", rowGap: 1 }}>
             <Typography variant="body2" color="text.secondary">Try:</Typography>
@@ -343,6 +421,7 @@ export const PlacesView = () => {
           Showing {listed.length} of {places.length} places from{" "}
           <a href={listUrl} target="_blank" rel="noopener noreferrer">our Google Maps list</a>
           {sort === "nearest" && !here && !locationError && " · finding your location…"}
+          {openFilter !== "any" && noHoursCount > 0 && ` · ${noHoursCount} places without opening hours on Google are left out`}
         </Typography>
         <FormControlLabel
           control={<Switch size="small" color="secondary" checked={inView} onChange={e => setInView(e.target.checked)} />}
@@ -381,6 +460,7 @@ export const PlacesView = () => {
             <PlaceCard
               place={place}
               distance={distance}
+              now={now}
               selected={place.id === selectedId}
               onSelect={() => setSelectedId(place.id)}
             />

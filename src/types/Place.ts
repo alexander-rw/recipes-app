@@ -23,4 +23,8 @@ export type Place = {
   note: string | null;
   // YYYY-MM-DD, when it went on the list
   added: string | null;
+  // Opening hours from Google Maps for each day of the week, Sunday first (like Date.getDay()).
+  // Each day is a list of [opens, closes] in minutes after midnight; closes is over 1440 when it's
+  // after midnight. An empty day is closed. null when Google has no hours for the place.
+  hours: [number, number][][] | null;
 };

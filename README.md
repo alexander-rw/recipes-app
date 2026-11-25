@@ -9,8 +9,8 @@ It has four parts:
 - **Around the world**: a map of the countries we've eaten a meal from, at home or out, and the
   ones we're planning.
 - **Places to eat** (`#eat`): our Google Maps list of places to eat in London on a map, searchable
-  by name, food or area, filtered by kind of place, price and part of London, and sortable by
-  distance from you.
+  by name, food or area, filtered by kind of place, price, part of London, opening time and what's
+  in the map view, and sortable by distance from you.
   It's only on the main site, not the kitchen display.
 - **Kitchen display** (`#display`): a full-screen slideshow of recipes for a touchscreen in the
   kitchen, with a browser for finding a recipe to cook from.
@@ -131,6 +131,11 @@ that comes from `scripts/place-tags.json`, which maps each place's name on the l
 ££ £15–30, £££ £30–60, ££££ over £60. The prices are our own estimates, as Google's list doesn't
 include them either. `bun places` lists any places that aren't in it yet; add them and run it again. A note
 added to a place on the Google Maps list shows on its card.
+
+Opening hours come from Google Maps too: `bun places` loads each place's details the way the Google
+Maps web page does (its `preview/place` endpoint, which needs no key). It isn't a documented API, so
+if Google changes it the hours come back empty and `bun places` lists the places it has no hours for.
+The hours are only as fresh as the last `bun places` run.
 
 The area names ("Peckham") come from the postcode district, using the table in
 `scripts/fetch-places.js`. `bun places` warns about any district that isn't in the table.
