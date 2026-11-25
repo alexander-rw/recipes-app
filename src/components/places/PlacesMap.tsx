@@ -66,16 +66,27 @@ interface Props {
   selectedId: string | null;
   onSelect: (id: string) => void;
   here?: { lat: number; lng: number } | null;
+  // Called with the part of the map in view, after each pan or zoom
+  onBoundsChange?: (bounds: MapBounds) => void;
 }
 
+export type MapBounds = { west: number; south: number; east: number; north: number };
+
+const boundsOf = (map: MapLibreMap): MapBounds => {
+  const b = map.getBounds();
+  return { west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth() };
+};
+
 // A map of London with a pin for each place in the list, coloured by kind of place
-const PlacesMap = ({ places, selectedId, onSelect, here }: Props) => {
+const PlacesMap = ({ places, selectedId, onSelect, here, onBoundsChange }: Props) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const popupRef = useRef<maplibregl.Popup | null>(null);
   const hereRef = useRef<maplibregl.Marker | null>(null);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
+  const onBoundsChangeRef = useRef(onBoundsChange);
+  onBoundsChangeRef.current = onBoundsChange;
   const placesRef = useRef(places);
   placesRef.current = places;
   const [ready, setReady] = useState(false);
@@ -97,6 +108,7 @@ const PlacesMap = ({ places, selectedId, onSelect, here }: Props) => {
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
     map.on("click", () => map.scrollZoom.enable());
     map.on("mouseout", () => map.scrollZoom.disable());
+    map.on("moveend", () => onBoundsChangeRef.current?.(boundsOf(map)));
 
     map.on("load", () => {
       HIDDEN_LAYERS.forEach(id => map.getLayer(id) && map.setLayoutProperty(id, "visibility", "none"));
@@ -128,6 +140,7 @@ const PlacesMap = ({ places, selectedId, onSelect, here }: Props) => {
       });
       map.on("mouseenter", "places", () => (map.getCanvas().style.cursor = "pointer"));
       map.on("mouseleave", "places", () => (map.getCanvas().style.cursor = ""));
+      onBoundsChangeRef.current?.(boundsOf(map));
       setReady(true);
     });
 

@@ -8,8 +8,10 @@ import {
   Card,
   CardActionArea,
   CardContent,
+  FormControlLabel,
   MenuItem,
   Stack,
+  Switch,
   TextField,
   ToggleButton,
   ToggleButtonGroup,
@@ -18,6 +20,7 @@ import {
 } from "@mui/material";
 import { alpha } from "@mui/material/styles";
 import { Place, PlaceType, Region } from "../../types/Place";
+import type { MapBounds } from "./PlacesMap";
 import { placeEmoji, PRICE_HINTS, priceLabel, TYPE_COLORS, TYPE_LABELS, typeColor } from "./placeStyle";
 
 // The map library is big, so it only downloads when this tab is opened
@@ -59,6 +62,9 @@ const distanceKm = (a: { lat: number; lng: number }, b: { lat: number; lng: numb
 };
 
 const formatDistance = (km: number) => (km < 1 ? `${Math.round(km * 1000 / 50) * 50} m` : `${km.toFixed(1)} km`);
+
+const inBounds = (place: Place, b: MapBounds) =>
+  place.lat >= b.south && place.lat <= b.north && place.lng >= b.west && place.lng <= b.east;
 
 const mapsLink = (place: Place) => `https://maps.google.com/?cid=${place.id}`;
 
@@ -147,6 +153,9 @@ export const PlacesView = () => {
   const [here, setHere] = useState<{ lat: number; lng: number } | null>(null);
   const [locationError, setLocationError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  // "Only places in the map view": the list follows the map as it's moved
+  const [inView, setInView] = useState(false);
+  const [bounds, setBounds] = useState<MapBounds | null>(null);
   // Only scroll the list when a pin is clicked, not when a card is
   const scrollToCard = useRef(false);
 
@@ -195,7 +204,12 @@ export const PlacesView = () => {
     return matching;
   }, [indexed, search, typeFilter, region, prices, sort, here]);
 
+  // The map shows every place that matches the filters; the list can be narrowed to the ones in view
   const resultPlaces = useMemo(() => results.map(r => r.place), [results]);
+  const listed = useMemo(
+    () => (inView && bounds ? results.filter(({ place }) => inBounds(place, bounds)) : results),
+    [results, inView, bounds],
+  );
 
   // Cuisines to suggest under the search box, most common first
   const topCuisines = useMemo(() => {
@@ -326,10 +340,15 @@ export const PlacesView = () => {
 
       <Grid item xs={12}>
         <Typography variant="body2">
-          Showing {results.length} of {places.length} places from{" "}
+          Showing {listed.length} of {places.length} places from{" "}
           <a href={listUrl} target="_blank" rel="noopener noreferrer">our Google Maps list</a>
           {sort === "nearest" && !here && !locationError && " · finding your location…"}
         </Typography>
+        <FormControlLabel
+          control={<Switch size="small" color="secondary" checked={inView} onChange={e => setInView(e.target.checked)} />}
+          label={<Typography variant="body2">Only show places in the map view</Typography>}
+          sx={{ mt: 0.5 }}
+        />
       </Grid>
 
       {/* The map sits above the list on phones and stays beside it on wider screens */}
@@ -340,6 +359,7 @@ export const PlacesView = () => {
               places={resultPlaces}
               selectedId={selectedId}
               here={here}
+              onBoundsChange={setBounds}
               onSelect={id => {
                 scrollToCard.current = true;
                 setSelectedId(id);
@@ -349,12 +369,14 @@ export const PlacesView = () => {
         </Box>
       </Grid>
       <Grid container item xs={12} md={7} lg={8} spacing={2} alignContent="flex-start" sx={{ order: { md: 1 } }}>
-        {results.length === 0 && (
+        {listed.length === 0 && (
           <Grid item xs={12}>
-            <Typography color="text.secondary" sx={{ py: 4 }}>Nothing matches. Try fewer filters.</Typography>
+            <Typography color="text.secondary" sx={{ py: 4 }}>
+              {results.length > 0 ? "Nothing in this part of the map. Zoom out or move the map." : "Nothing matches. Try fewer filters."}
+            </Typography>
           </Grid>
         )}
-        {results.map(({ place, distance }) => (
+        {listed.map(({ place, distance }) => (
           <Grid container item xs={12} sm={6} lg={4} alignItems="stretch" key={place.id}>
             <PlaceCard
               place={place}
