@@ -3111,10 +3111,18 @@
     {
       "name": "Ube Tiramisu",
       "href": "https://www.thekitchn.com/ube-tiramisu-recipe-23544874",
-      "timeTakenToCook": 395,
+      "timeTakenToCook": 755,
       "mealType": "Dessert",
+      "image": "https://cdn.apartmenttherapy.info/image/upload/f_jpg,q_auto:eco,c_fill,g_auto,w_1500,ar_16:9/k%2F2023-06-ube-tiramisu%2Fube-tiramisu-058",
       "diet": "vegetarian",
-      "id": "ube-tiramisu"
+      "id": "ube-tiramisu",
+      "keyIngredients": [
+        "Eggs",
+        "Cheese",
+        "Cream",
+        "Coconut milk",
+        "Sweet potato"
+      ]
     },
     {
       "name": "Everyday Artisan Boule",
