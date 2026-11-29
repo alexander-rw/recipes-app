@@ -2796,6 +2796,224 @@
         "Rice",
         "Lemon"
       ]
+    },
+    {
+      "name": "Cheddar Bay Biscuit Chicken Pot Pie",
+      "href": "https://moribyan.com/cheddar-bay-biscuit-chicken-pot-pie/",
+      "timeTakenToCook": 60,
+      "mealType": "Main",
+      "image": "https://moribyan.com/wp-content/uploads/2026/11/IMG_2334.jpg",
+      "diet": "meat",
+      "id": "cheddar-bay-biscuit-chicken-pot-pie",
+      "keyIngredients": [
+        "Chicken",
+        "Cheese",
+        "Cream",
+        "Milk",
+        "Carrots",
+        "Peas",
+        "Celery",
+        "Parsley"
+      ]
+    },
+    {
+      "name": "Eggs Jeannette",
+      "href": "https://www.foodandwine.com/recipes/aspen-2003-les-oeufs-jeannette-eggs-jeannette",
+      "timeTakenToCook": 40,
+      "mealType": "Side",
+      "diet": "vegetarian",
+      "id": "eggs-jeannette"
+    },
+    {
+      "name": "Chef Deng Hua Dong's Mapo Tofu",
+      "href": "https://pattyplates.com/chef-deng-hua-dongs-mapo-tofu-%E9%82%93%E5%8D%8E%E4%B8%9C-%E9%BA%BB%E5%A9%86%E8%B1%86%E8%85%90/",
+      "timeTakenToCook": 30,
+      "mealType": "Main",
+      "image": "https://i0.wp.com/pattyplates.com/wp-content/uploads/2026/11/Firefly_sharpen-image.-remove-blurriness-148119-e1795465045905.png?fit=768%2C757&ssl=1",
+      "diet": "meat",
+      "id": "deng-hua-dong-mapo-tofu",
+      "keyIngredients": [
+        "Beef",
+        "Tofu"
+      ]
+    },
+    {
+      "name": "Sri Lankan Short Rib Curry",
+      "href": "https://tomhixson.co.uk/blogs/recipes/chef-sami-sri-lankan-rosendale-wagyu-short-rib-curry",
+      "timeTakenToCook": 240,
+      "mealType": "Main",
+      "image": "https://tomhixson.co.uk/cdn/shop/articles/Shopify_Product_Images_14.png?v=1795537297",
+      "diet": "meat",
+      "id": "sri-lankan-short-rib-curry",
+      "keyIngredients": [
+        "Coconut milk",
+        "Coriander"
+      ]
+    },
+    {
+      "name": "Sheet Pan Eggplant Parm",
+      "href": "https://www.tiktok.com/@sohlae/video/7691682545380936990",
+      "timeTakenToCook": 90,
+      "mealType": "Main",
+      "image": "./images/sheet-pan-eggplant-parm.jpg",
+      "diet": "vegetarian",
+      "id": "sheet-pan-eggplant-parm",
+      "keyIngredients": [
+        "Cheese",
+        "Mozzarella",
+        "Aubergine"
+      ]
+    },
+    {
+      "name": "Smoked Turkey Cornbread Dressing",
+      "href": "https://thegrubworkskitchen.substack.com/p/smoked-turkey-cornbread-dressing",
+      "timeTakenToCook": 90,
+      "mealType": "Side",
+      "image": "https://substackcdn.com/image/fetch/$s_!uGrQ!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F21450e28-2b0f-43f0-92a9-84dd7936bbe3_3024x2864.jpeg",
+      "diet": "meat",
+      "id": "smoked-turkey-cornbread-dressing"
+    },
+    {
+      "name": "Chocolate Mousse & Burnt Meringue",
+      "href": "https://www.charlottecohencooks.co.uk/fine-dinein/chocolate-mousse-burnt-meringue",
+      "timeTakenToCook": 270,
+      "mealType": "Dessert",
+      "image": "http://static1.squarespace.com/static/5e7cd31beb876778f4b56f60/6abbed307cf3ea77aae4071d/6ae8dd36d2b16e558a00831b/1793647004827/IMG_6025.jpg?format=1500w",
+      "diet": "vegetarian",
+      "id": "chocolate-mousse-and-burnt-meringue",
+      "keyIngredients": [
+        "Eggs",
+        "Milk",
+        "Chocolate"
+      ]
+    },
+    {
+      "name": "Poulet Rôti",
+      "href": "https://www.charlottecohencooks.co.uk/fine-dinein/poulet-roti",
+      "timeTakenToCook": 120,
+      "mealType": "Main",
+      "image": "http://static1.squarespace.com/static/5e7cd31beb876778f4b56f60/6abbed307cf3ea77aae4071d/6ac502d11b2a7150c24e7827/1793645878960/Poulet+roti+%28Fine+Dine-In%29_0059-2.jpg?format=1500w",
+      "diet": "meat",
+      "id": "poulet-roti",
+      "keyIngredients": [
+        "Chicken",
+        "Cheese",
+        "Cream",
+        "Mushrooms",
+        "Lettuce",
+        "Lemon",
+        "Parsley"
+      ]
+    },
+    {
+      "name": "Cheesy Leeky Butter Bean Gratin",
+      "href": "https://mishkamakesfood.substack.com/p/cheesy-leeky-butter-bean-gratin",
+      "timeTakenToCook": 50,
+      "mealType": "Main",
+      "image": "https://substackcdn.com/image/fetch/$s_!EyQ5!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4f11f1b1-66b9-4e20-857b-9bd2528388e8_1200x630.png",
+      "diet": "meat",
+      "id": "cheesy-leeky-butter-bean-gratin"
+    },
+    {
+      "name": "Sticky Toffee Plantain Pudding",
+      "href": "https://thegrubworkskitchen.substack.com/p/stpp-sticky-toffee-plantain-pudding",
+      "timeTakenToCook": 60,
+      "mealType": "Dessert",
+      "image": "https://substackcdn.com/image/fetch/$s_!0d6P!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0dca432c-e430-4f8b-96ac-a2e87b78a4be_4283x3936.jpeg",
+      "diet": "vegetarian",
+      "id": "sticky-toffee-plantain-pudding"
+    },
+    {
+      "name": "Opera Cake with Hazelnut Sponge",
+      "href": "https://kitchen-by-the-sea.com/opera-cake-with-hazelnut-sponge/",
+      "timeTakenToCook": 180,
+      "mealType": "Dessert",
+      "image": "https://kitchen-by-the-sea.com/wp-content/uploads/2025/01/Opera-Cake-10.jpg",
+      "diet": "vegetarian",
+      "id": "opera-cake-with-hazelnut-sponge",
+      "keyIngredients": [
+        "Eggs",
+        "Cream",
+        "Chocolate"
+      ]
+    },
+    {
+      "name": "Lasagna Soup Pastina",
+      "href": "https://heresyourbite.substack.com/p/lasagna-soup-pastina",
+      "timeTakenToCook": 45,
+      "mealType": "Main",
+      "image": "https://substackcdn.com/image/fetch/$s_!2VuI!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa2f5c1c4-c68e-4a4e-abbd-3bbd4fa1d997_4284x5020.jpeg",
+      "diet": "meat",
+      "id": "lasagna-soup-pastina"
+    },
+    {
+      "name": "Cacao Blended Chia Pudding",
+      "href": "https://plantbaes.com/cacao-blended-chia-pudding/",
+      "timeTakenToCook": 70,
+      "mealType": "Breakfast",
+      "image": "https://plantbaes.com/wp-content/uploads/2024/09/Cacao-Blended-Chia-Pudding-5.jpg",
+      "diet": "vegan",
+      "id": "cacao-blended-chia-pudding",
+      "keyIngredients": [
+        "Berries",
+        "Chocolate"
+      ]
+    },
+    {
+      "name": "Tiramisu Crème Brûlée",
+      "href": "https://www.tiktok.com/@on_est_gourmands/video/7698405334116732193",
+      "timeTakenToCook": 300,
+      "mealType": "Dessert",
+      "image": "./images/tiramisu-creme-brulee.jpg",
+      "diet": "vegetarian",
+      "id": "tiramisu-creme-brulee",
+      "keyIngredients": [
+        "Eggs",
+        "Cheese",
+        "Cream"
+      ]
+    },
+    {
+      "name": "Patatas Bravas with Coconut Harissa Sauce",
+      "href": "https://app.samsungfood.com/recipes/1073bcd7c12d123456283ad5d412ca1e3b1",
+      "timeTakenToCook": 25,
+      "mealType": "Side",
+      "image": "https://art.whisk.com/image/upload/fl_progressive,h_630,w_1200,c_fill/v1652885805/v3/user-recipes/hw75i5gbsc5r8vnpbd3n.jpg",
+      "diet": "vegan",
+      "id": "patatas-bravas-with-coconut-harissa-sauce",
+      "keyIngredients": [
+        "Potatoes",
+        "Lemon",
+        "Parsley"
+      ]
+    },
+    {
+      "name": "Maple Glazed Carrots with Fried Tops",
+      "href": "https://www.tiktok.com/@everydayisfeastday/video/7713301659786562829",
+      "timeTakenToCook": 40,
+      "mealType": "Side",
+      "image": "./images/maple-glazed-carrots-with-fried-tops.jpg",
+      "diet": "meat",
+      "id": "maple-glazed-carrots-with-fried-tops",
+      "keyIngredients": [
+        "Carrots"
+      ]
+    },
+    {
+      "name": "Steamed Mussels in Tomato Broth",
+      "href": "https://www.surlatable.com/recipe/steamed-mussels-in-tomato-broth/REC-405935",
+      "timeTakenToCook": 35,
+      "mealType": "Main",
+      "image": "https://assets.surlatable.com/m/978037b9deb1bd1/72_dpi_webp-REC-405935_Steamed_Mussels-jpg",
+      "diet": "meat",
+      "id": "steamed-mussels-in-tomato-broth",
+      "keyIngredients": [
+        "Bread",
+        "Tomatoes",
+        "Lemon",
+        "Basil",
+        "Capers"
+      ]
     }
   ]
 }

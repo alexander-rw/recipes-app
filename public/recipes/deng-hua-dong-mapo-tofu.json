@@ -1,0 +1,81 @@
+{
+  "source": "PattyPlates",
+  "author": "Patrick Kong",
+  "servings": "2 servings",
+  "ingredients": [
+    {
+      "items": [
+        "150 g beef short rib, minced",
+        "300 g soft tofu, small dice",
+        "10 Tianjin chiles (or other Chinese chiles)",
+        "3 cloves garlic, minced",
+        "3 stalks scallion greens, finely chopped",
+        "2 tbsp doubanjiang (broad bean paste), minced",
+        "1 tbsp douchi (fermented black beans), minced",
+        "1 tbsp Sichuan pepper oil",
+        "1 tsp sesame oil",
+        "200 mL chicken stock",
+        "1 g salt",
+        "1 g sugar",
+        "1 g MSG",
+        "5 g soy sauce",
+        "1 L water",
+        "1 tsp salt",
+        "1 tbsp soy sauce",
+        "1 tbsp potato starch",
+        "2 tbsp water"
+      ]
+    }
+  ],
+  "method": [
+    {
+      "title": "Prep",
+      "steps": [
+        "Using a cleaver, hand mince the beef short rib until it is a fine, crumbly texture. Prepare the other ingredients, the seasoning liquid, and the poaching liquid."
+      ]
+    },
+    {
+      "title": "Render the Beef",
+      "steps": [
+        "In a wok over medium heat, add the beef and render the fat completely until the meat is thoroughly browned and crisp. Strain the beef and reserve the fat."
+      ]
+    },
+    {
+      "title": "Poach the Tofu",
+      "steps": [
+        "Meanwhile, bring the poaching liquid to a boil and add the tofu. Let it gently simmer until needed. This seasons the tofu and firms it slightly so it holds together."
+      ]
+    },
+    {
+      "title": "Toast the Chiles",
+      "steps": [
+        "If using whole chiles, toast the Tianjin chiles in the wok with a tiny bit of beef fat until lightly browned. Transfer to a cutting board and mince into flakes with a cleaver."
+      ]
+    },
+    {
+      "title": "Fry the Aromatics",
+      "steps": [
+        "Heat the wok over high heat and add about 1 tbsp of the reserved beef fat. Add the doubanjiang, douchi, garlic, and chiles. Fry for about 30 seconds until fragrant."
+      ]
+    },
+    {
+      "title": "Add the Tofu and Stock",
+      "steps": [
+        "Strain the tofu and add it to the wok. Gently push it around with a spatula, careful not to break it apart.",
+        "Slowly add the chicken stock seasoning liquid until a light sauce forms around the tofu. Heat control matters here so you don't over-reduce the sauce. Taste for seasoning."
+      ]
+    },
+    {
+      "title": "Thicken",
+      "steps": [
+        "Add the crispy beef back in. Add the starch slurry about 1 tsp at a time, in 4 separate stages. You may not need all of it, depending on how far the sauce has reduced."
+      ]
+    },
+    {
+      "title": "Finish",
+      "steps": [
+        "Turn off the heat and add the Sichuan pepper oil, sesame oil, and scallion greens. Serve over rice."
+      ]
+    }
+  ]
+}
