@@ -2822,7 +2822,13 @@
       "timeTakenToCook": 40,
       "mealType": "Side",
       "diet": "vegetarian",
-      "id": "eggs-jeannette"
+      "id": "eggs-jeannette",
+      "keyIngredients": [
+        "Eggs",
+        "Milk",
+        "Bread",
+        "Parsley"
+      ]
     },
     {
       "name": "Chef Deng Hua Dong's Mapo Tofu",
