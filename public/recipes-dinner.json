@@ -3049,6 +3049,95 @@
         "Basil",
         "Capers"
       ]
+    },
+    {
+      "name": "NYC Chocolate Chip Cookies",
+      "href": "https://www.janespatisserie.com/2020/04/25/nyc-chocolate-chip-cookies/",
+      "timeTakenToCook": 45,
+      "mealType": "Dessert",
+      "diet": "vegetarian",
+      "id": "nyc-chocolate-chip-cookies"
+    },
+    {
+      "name": "Garlic Scallion Pretzel Pull-Apart Bread",
+      "href": "https://www.kitchenaid.co.uk/recipes/garlic-scallion-pretzel-pull-apart-bread",
+      "timeTakenToCook": 110,
+      "mealType": "Side",
+      "diet": "vegetarian",
+      "image": "https://images.ctfassets.net/0e6jqcgsrcye/3B8OJp3gSshUitVME83tvC/72870ded23967152848fe21ba2a19a4c/Garlic_scallion_pulled_apart_pretzel.JPG?w=1200&h=630&fit=fill&fm=jpg",
+      "id": "garlic-scallion-pretzel-pull-apart-bread",
+      "keyIngredients": [
+        "Eggs"
+      ]
+    },
+    {
+      "name": "Salted Butter Brioche",
+      "href": "https://www.kitchenaid.co.uk/recipes/salted-butter-brioche",
+      "timeTakenToCook": 80,
+      "mealType": "Breakfast",
+      "diet": "vegetarian",
+      "image": "https://images.ctfassets.net/0e6jqcgsrcye/2wCvW3d57OewZtLVdGYqzm/89a6ff9508d5b10fbe35dd690631b0d4/brioche.jpg?w=1200&h=630&fit=fill&fm=jpg",
+      "id": "salted-butter-brioche",
+      "keyIngredients": [
+        "Eggs",
+        "Milk"
+      ]
+    },
+    {
+      "name": "Garlic & Parmesan Focaccia",
+      "href": "https://www.kitchenaid.co.uk/recipes/garlic-and-parmesan-focaccia",
+      "timeTakenToCook": 235,
+      "mealType": "Side",
+      "diet": "vegetarian",
+      "image": "https://images.ctfassets.net/0e6jqcgsrcye/5rZjjDlzxAPgUj2zPlWwI/bbd88685d9052a170cac462781ba4e4e/garlicandparmesanfocaccia_thumbnail.jpg?w=1200&h=630&fit=fill&fm=jpg",
+      "id": "garlic-and-parmesan-focaccia",
+      "keyIngredients": [
+        "Cheese"
+      ]
+    },
+    {
+      "name": "Chocolate Soufflé",
+      "href": "https://www.kitchenaid.co.uk/recipes/basics-chocolate-souffle",
+      "timeTakenToCook": 35,
+      "mealType": "Dessert",
+      "diet": "vegetarian",
+      "image": "https://images.ctfassets.net/0e6jqcgsrcye/XBVcScu3aqmAGWtkS0hPc/12870079431e2e2dd79de2e4001a5cea/chocolatesouffle_thumbnail.jpg?w=1200&h=630&fit=fill&fm=jpg",
+      "id": "chocolate-souffle",
+      "keyIngredients": [
+        "Eggs",
+        "Chocolate"
+      ]
+    },
+    {
+      "name": "Ube Tiramisu",
+      "href": "https://www.thekitchn.com/ube-tiramisu-recipe-23544874",
+      "timeTakenToCook": 395,
+      "mealType": "Dessert",
+      "diet": "vegetarian",
+      "id": "ube-tiramisu"
+    },
+    {
+      "name": "Everyday Artisan Boule",
+      "href": "https://www.kitchenaid.co.uk/recipes/the-everyday-artisan-boule",
+      "timeTakenToCook": 135,
+      "mealType": "Side",
+      "diet": "vegan",
+      "image": "https://images.ctfassets.net/0e6jqcgsrcye/4m0b9HUPc08abLuLRKCHgo/fcdd4133ddc23c45fc210b75ad1fef94/The-Everyday-Artisan-Boule_vip_header_image.jpg?w=1200&h=630&fit=fill&fm=jpg",
+      "id": "everyday-artisan-boule",
+      "keyIngredients": []
+    },
+    {
+      "name": "Mexican Hot Chocolate Cookies",
+      "href": "https://www.kitchenaid.co.uk/recipes/mexican-hot-chocolate-cookies",
+      "timeTakenToCook": 35,
+      "mealType": "Dessert",
+      "diet": "vegetarian",
+      "image": "https://images.ctfassets.net/0e6jqcgsrcye/2aL3MhRrKbC5rRhRT44XfM/e76c4d95e1bca6dbe842129763758b12/MEXICAN_CHOCOLATE_COOKIES.JPG?w=1200&h=630&fit=fill&fm=jpg",
+      "id": "mexican-hot-chocolate-cookies",
+      "keyIngredients": [
+        "Eggs",
+        "Chocolate"
+      ]
     }
   ]
 }
