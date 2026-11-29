@@ -276,6 +276,20 @@
       "place": "Pannenkoekenboot (Nijmegen)",
       "mapsUrl": "https://www.google.com/maps?cid=10663502224720005235",
       "date": "2023-11-05"
+    },
+    {
+      "country": "SN",
+      "status": "planned",
+      "where": "restaurant",
+      "place": "Little Baobab (Africa Centre, Southwark)",
+      "mapsUrl": "https://www.google.com/maps?cid=17309913824758597865"
+    },
+    {
+      "country": "ZA",
+      "status": "planned",
+      "where": "restaurant",
+      "place": "Braai Bird (Nunhead)",
+      "mapsUrl": "https://www.google.com/maps?cid=13355745734550660711"
     }
   ]
 }
