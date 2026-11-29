@@ -2917,7 +2917,7 @@
       "timeTakenToCook": 50,
       "mealType": "Main",
       "image": "https://substackcdn.com/image/fetch/$s_!EyQ5!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4f11f1b1-66b9-4e20-857b-9bd2528388e8_1200x630.png",
-      "diet": "meat",
+      "diet": "vegetarian",
       "id": "cheesy-leeky-butter-bean-gratin"
     },
     {
@@ -2999,7 +2999,7 @@
       "timeTakenToCook": 40,
       "mealType": "Side",
       "image": "./images/maple-glazed-carrots-with-fried-tops.jpg",
-      "diet": "meat",
+      "diet": "vegetarian",
       "id": "maple-glazed-carrots-with-fried-tops",
       "keyIngredients": [
         "Carrots"
