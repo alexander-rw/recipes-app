@@ -3053,10 +3053,15 @@
     {
       "name": "NYC Chocolate Chip Cookies",
       "href": "https://www.janespatisserie.com/2020/04/25/nyc-chocolate-chip-cookies/",
-      "timeTakenToCook": 45,
+      "timeTakenToCook": 92,
       "mealType": "Dessert",
+      "image": "https://www.janespatisserie.com/wp-content/uploads/2020/04/IMG_0614_1-scaled.jpg",
       "diet": "vegetarian",
-      "id": "nyc-chocolate-chip-cookies"
+      "id": "nyc-chocolate-chip-cookies",
+      "keyIngredients": [
+        "Eggs",
+        "Chocolate"
+      ]
     },
     {
       "name": "Garlic Scallion Pretzel Pull-Apart Bread",
