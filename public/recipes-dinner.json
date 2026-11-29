@@ -2871,13 +2871,18 @@
       ]
     },
     {
-      "name": "Smoked Turkey Cornbread Dressing",
-      "href": "https://thegrubworkskitchen.substack.com/p/smoked-turkey-cornbread-dressing",
-      "timeTakenToCook": 90,
+      "name": "Southern Turkey Cornbread Dressing",
+      "href": "https://www.themidwestkitchenblog.com/grandpas-southern-turkey-cornbread-dressing-recipe/",
+      "timeTakenToCook": 270,
       "mealType": "Side",
-      "image": "https://substackcdn.com/image/fetch/$s_!uGrQ!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F21450e28-2b0f-43f0-92a9-84dd7936bbe3_3024x2864.jpeg",
       "diet": "meat",
-      "id": "smoked-turkey-cornbread-dressing"
+      "image": "https://www.themidwestkitchenblog.com/wp-content/uploads/2023/10/Southern-Turkey-Cornbread-Dressing-23.jpg",
+      "id": "southern-turkey-cornbread-dressing",
+      "keyIngredients": [
+        "Bread",
+        "Peppers",
+        "Celery"
+      ]
     },
     {
       "name": "Chocolate Mousse & Burnt Meringue",
@@ -2912,22 +2917,34 @@
       ]
     },
     {
-      "name": "Cheesy Leeky Butter Bean Gratin",
-      "href": "https://mishkamakesfood.substack.com/p/cheesy-leeky-butter-bean-gratin",
+      "name": "Creamy Leek, Sprout & Butter Bean Gratin",
+      "href": "https://boldbeanco.com/blogs/beanspo-recipes/creamy-leek-sprout-butter-bean-gratin",
       "timeTakenToCook": 50,
       "mealType": "Main",
-      "image": "https://substackcdn.com/image/fetch/$s_!EyQ5!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4f11f1b1-66b9-4e20-857b-9bd2528388e8_1200x630.png",
-      "diet": "vegetarian",
-      "id": "cheesy-leeky-butter-bean-gratin"
+      "image": "https://boldbeanco.com/cdn/shop/articles/20241206122039-7f420b58-3740-4062-94f8-a73eb1fa2f27_d9e13b69-4562-4e32-8673-6c548ed66d03_1200x1200.jpg?v=1768237333",
+      "id": "creamy-leek-sprout-and-butter-bean-gratin",
+      "keyIngredients": [
+        "Cheese",
+        "Cream",
+        "Milk",
+        "Beans",
+        "Leeks",
+        "Brussels sprouts"
+      ],
+      "diet": "vegetarian"
     },
     {
-      "name": "Sticky Toffee Plantain Pudding",
-      "href": "https://thegrubworkskitchen.substack.com/p/stpp-sticky-toffee-plantain-pudding",
-      "timeTakenToCook": 60,
+      "name": "Sticky Plantain Pudding",
+      "href": "https://jerktavern.com/sticky-plantain-pudding/",
+      "timeTakenToCook": 55,
       "mealType": "Dessert",
-      "image": "https://substackcdn.com/image/fetch/$s_!0d6P!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0dca432c-e430-4f8b-96ac-a2e87b78a4be_4283x3936.jpeg",
       "diet": "vegetarian",
-      "id": "sticky-toffee-plantain-pudding"
+      "image": "https://i0.wp.com/jerktavern.com/wp-content/uploads/2026/08/sticky-pudding-recipe-c28073.jpg?fit=2552%2C3403&ssl=1",
+      "id": "sticky-plantain-pudding",
+      "keyIngredients": [
+        "Eggs",
+        "Coconut milk"
+      ]
     },
     {
       "name": "Opera Cake with Hazelnut Sponge",
@@ -2944,13 +2961,24 @@
       ]
     },
     {
-      "name": "Lasagna Soup Pastina",
-      "href": "https://heresyourbite.substack.com/p/lasagna-soup-pastina",
-      "timeTakenToCook": 45,
+      "name": "One Pot Lasagna Soup",
+      "href": "https://carlsbadcravings.com/easy-one-pot-lasagna-soup/",
+      "timeTakenToCook": 50,
       "mealType": "Main",
-      "image": "https://substackcdn.com/image/fetch/$s_!2VuI!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa2f5c1c4-c68e-4a4e-abbd-3bbd4fa1d997_4284x5020.jpeg",
       "diet": "meat",
-      "id": "lasagna-soup-pastina"
+      "image": "https://carlsbadcravings.com/wp-content/uploads/2015/09/Lasagna-soup-9.jpg",
+      "id": "one-pot-lasagna-soup",
+      "keyIngredients": [
+        "Beef",
+        "Sausages",
+        "Mince",
+        "Cheese",
+        "Mozzarella",
+        "Cream",
+        "Pasta",
+        "Noodles",
+        "Tomatoes"
+      ]
     },
     {
       "name": "Cacao Blended Chia Pudding",
