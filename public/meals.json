@@ -205,6 +205,7 @@
     {
       "country": "KR",
       "status": "eaten",
+      "dish": "Korean BBQ",
       "where": "restaurant",
       "place": "Dongmun Traditional Market (Jeju Island)",
       "mapsUrl": "https://www.google.com/maps?cid=4366899934413159669"
