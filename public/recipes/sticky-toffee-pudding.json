@@ -1,0 +1,71 @@
+{
+  "addedByHand": true,
+  "source": "Top 50 Gastropubs",
+  "author": "Dylans at The Kings Arms",
+  "servings": "6",
+  "ingredients": [
+    {
+      "title": "For the pudding",
+      "items": [
+        "340 g pitted dates",
+        "260 ml water",
+        "150 ml whole milk",
+        "1 vanilla pod",
+        "128 g butter, softened",
+        "105 g dark brown sugar",
+        "105 g light brown sugar",
+        "3 eggs, beaten",
+        "263 g self-raising flour",
+        "140 g beef suet",
+        "3 tsp bicarbonate of soda",
+        "1 pinch salt"
+      ]
+    },
+    {
+      "title": "For the toffee sauce",
+      "items": [
+        "100 g butter",
+        "200 g dark brown sugar",
+        "350 ml double cream",
+        "Maldon sea salt, to taste"
+      ]
+    },
+    {
+      "title": "To serve",
+      "items": ["Ice cream"]
+    }
+  ],
+  "method": [
+    {
+      "title": "Dates",
+      "steps": [
+        "Heat the oven to 180°C (160°C fan, gas mark 4). Line a deep 30 x 20 cm tray with baking parchment.",
+        "Put the dates, water and milk in a pan. Split the vanilla pod and add the seeds and the pod.",
+        "Bring to the boil over a medium-high heat, then take off the heat and leave to steep.",
+        "Take out the vanilla pod, blend until smooth, pass through a fine sieve and chill."
+      ]
+    },
+    {
+      "title": "Toffee sauce",
+      "steps": [
+        "While the dates cool, heat the cream in a saucepan until hot.",
+        "In another saucepan, melt the sugar and butter over a medium-high heat, whisking all the time. When it bubbles, add the hot cream a quarter at a time, whisking until it's all in.",
+        "Cook for a couple of minutes, take off the heat, season with sea salt to taste and set aside."
+      ]
+    },
+    {
+      "title": "Pudding",
+      "steps": [
+        "Cream the butter and both sugars in a stand mixer with the paddle until pale.",
+        "Slowly add the beaten eggs. Once combined, fold in the flour, suet, bicarbonate of soda and salt, then mix in the date purée.",
+        "Pour into the lined tray, smooth the top and bang the tray on the table to knock out any air bubbles.",
+        "Bake for 45 minutes, until a skewer in the centre comes out clean.",
+        "Rest for 10 minutes, then turn out onto a wire rack to cool."
+      ]
+    },
+    {
+      "title": "To serve",
+      "steps": ["Serve a portion in a bowl with the toffee sauce and ice cream."]
+    }
+  ]
+}
