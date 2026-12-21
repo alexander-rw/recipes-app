@@ -3151,6 +3151,20 @@
         "Eggs",
         "Chocolate"
       ]
+    },
+    {
+      "name": "Homemade Marshmallows",
+      "href": "https://www.theflavorbender.com/how-to-make-marshmallows-tips-and-tricks-for-homemade-marshmallows/",
+      "timeTakenToCook": 400,
+      "mealType": "Dessert",
+      "diet": "meat"
+    },
+    {
+      "name": "Sticky Toffee Pudding",
+      "href": "https://www.top50gastropubs.com/stories/recipes/Sticky-Toffee-Pudding.html",
+      "timeTakenToCook": 60,
+      "mealType": "Dessert",
+      "diet": "meat"
     }
   ]
 }
