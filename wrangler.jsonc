@@ -10,7 +10,10 @@
     "directory": "./build",
     "not_found_handling": "single-page-application"
   },
-  // Served only at recipes.alexander-rw.com; deploys create and keep its DNS record
-  "routes": [{ "pattern": "recipes.alexander-rw.com", "custom_domain": true }],
+  // Served only at these hostnames; deploys create and keep their DNS records
+  "routes": [
+    { "pattern": "recipes.alexander-rw.com", "custom_domain": true },
+    { "pattern": "hungry.alexander-rw.com", "custom_domain": true }
+  ],
   "workers_dev": false
 }
