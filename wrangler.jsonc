@@ -8,7 +8,9 @@
   },
   "assets": {
     "directory": "./build",
-    "not_found_handling": "single-page-application"
+    // Pages are in the URL hash, so only "/" is ever a page. Missing files must be a 404, not the
+    // app's HTML, which browsers would take for the script or photo they asked for
+    "not_found_handling": "none"
   },
   // Served only at these hostnames; deploys create and keep their DNS records
   "routes": [

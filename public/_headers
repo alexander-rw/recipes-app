@@ -1,9 +1,9 @@
 # Cloudflare serves these with the site. Everything else is checked for changes on each visit.
+#
+# Don't add a long cache time for /static/*: these rules can also apply to the answer for a missing
+# file, and while a deploy rolls out a new file can be missing for a minute. Browsers would then keep
+# that answer in place of the JavaScript, leaving a blank page.
 
-# Built files have a hash of their contents in their names
-/static/*
-  Cache-Control: public, max-age=31536000, immutable
-
-# Named after a hash of the original photo's URL
+# Named after a hash of the original photo's URL. If one fails, the site shows the original.
 /photos/*
-  Cache-Control: public, max-age=2592000
+  Cache-Control: public, max-age=86400

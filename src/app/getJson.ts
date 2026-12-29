@@ -1,4 +1,4 @@
-// Fetches one of the site's data files. Gives null when there's no such file: the server answers
+// Fetches one of the site's data files. Gives null when there's no such file: the dev server answers
 // unknown paths with the app's HTML, so anything that isn't JSON counts as missing too.
 export const getJson = async <T>(url: string): Promise<T | null> => {
   const response = await fetch(url);

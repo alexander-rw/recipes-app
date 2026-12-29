@@ -17,12 +17,25 @@ import { navigate, useRoute, View } from "../../app/route";
 
 import "../../styles/index.css";
 
+const RELOADED_AT = "reloadedAt";
+
+// A tab's code is gone if the site was updated since this page was opened, so get the new version.
+// Not twice in a minute, in case the trouble is something a reload doesn't fix.
+const reloadOnce = (error: unknown): Promise<never> => {
+  if (Date.now() - Number(sessionStorage.getItem(RELOADED_AT)) < 60 * 1000) {
+    throw error;
+  }
+  sessionStorage.setItem(RELOADED_AT, String(Date.now()));
+  window.location.reload();
+  return new Promise(() => {});
+};
+
 // Kept out of the main bundle, as most visits only want the recipes. The kitchen display stays in
 // it, so the screen never needs another download after it starts.
 const loadWorldView = () => import("../world/WorldView");
 const loadPlacesView = () => import("../places/PlacesView");
-const WorldView = lazy(() => loadWorldView().then(m => ({ default: m.WorldView })));
-const PlacesView = lazy(() => loadPlacesView().then(m => ({ default: m.PlacesView })));
+const WorldView = lazy(() => loadWorldView().then(m => ({ default: m.WorldView })).catch(reloadOnce));
+const PlacesView = lazy(() => loadPlacesView().then(m => ({ default: m.PlacesView })).catch(reloadOnce));
 
 // How long after opening the site to fetch the other tabs, so they're ready when tapped
 const PRELOAD_DELAY_MS = 3000;

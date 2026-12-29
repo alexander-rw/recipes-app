@@ -39,13 +39,14 @@ in `public/`. See `README.md` for what the site does and how its data files are 
 ## Deploy and CI
 
 - Cloudflare Workers Builds deploys every push to `main` as a static-assets Worker. `wrangler.jsonc`
-  holds its build command and points it at `build/`, with single-page-app fallback.
+  holds its build command and points it at `build/`. Missing files are a 404: routes are in the
+  URL hash, so there's no single-page-app fallback.
 - The site is served only at `recipes.alexander-rw.com` and its alias `hungry.alexander-rw.com`, custom
   domains declared in `wrangler.jsonc` (`workers_dev` is off). Cloudflare owns those hostnames' DNS
   records, so don't add them by hand.
 - `.github/workflows/fetch-recipes.yml` runs when `public/recipes-dinner.json` changes. It runs
   `bun images`, `bun details --chrome` and `bun photos` and commits what they fetch.
-- `public/_headers` sets browser caching on Cloudflare: built files and photos are kept, as their
-  names change when they do. Data files are rechecked every visit, so don't add them to it.
+- `public/_headers` sets browser caching on Cloudflare: photos are kept for a day, and everything
+  else is rechecked every visit. Don't add a long cache time for `/static/*`; the file says why.
 - When changing how the project is installed, built or run, update `wrangler.jsonc`, the workflow,
   `README.md` and this file together.
