@@ -10,7 +10,7 @@ in `public/`. See `README.md` for what the site does and how its data files are 
 - `bun install` to install, `bun add <pkg>` / `bun add -d <pkg>` to add a dependency.
 - Run this project's `build` and `test` scripts with `bun run build` and `bun run test`. A bare
   `bun build` or `bun test` runs Bun's own bundler or test runner instead.
-- `bun start`, `bun images`, `bun details`, `bun ingredients` and `bun places` are safe without
+- `bun start`, `bun images`, `bun photos`, `bun details`, `bun ingredients` and `bun places` are safe without
   `run`, since Bun has no built-in commands with those names.
 - Bun blocks dependency postinstall scripts it doesn't trust. The only ones blocked are core-js's
   donation banners, which the build doesn't need. Don't `bun pm trust` them.
@@ -44,6 +44,8 @@ in `public/`. See `README.md` for what the site does and how its data files are 
   domains declared in `wrangler.jsonc` (`workers_dev` is off). Cloudflare owns those hostnames' DNS
   records, so don't add them by hand.
 - `.github/workflows/fetch-recipes.yml` runs when `public/recipes-dinner.json` changes. It runs
-  `bun images` and `bun details --chrome` and commits what they fetch.
+  `bun images`, `bun details --chrome` and `bun photos` and commits what they fetch.
+- `public/_headers` sets browser caching on Cloudflare: built files and photos are kept, as their
+  names change when they do. Data files are rechecked every visit, so don't add them to it.
 - When changing how the project is installed, built or run, update `wrangler.jsonc`, the workflow,
   `README.md` and this file together.

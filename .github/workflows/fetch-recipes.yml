@@ -1,5 +1,6 @@
 # When recipes are added to public/recipes-dinner.json, fetches each new one's photo
-# and its ingredients and method (`bun images` and `bun details`) and commits them.
+# and its ingredients and method (`bun images`, `bun details`), shrinks the photo (`bun photos`)
+# and commits them.
 # Anything that can't be fetched is raised as a GitHub issue.
 name: Fetch new recipes
 
@@ -56,9 +57,15 @@ jobs:
         continue-on-error: true
         run: bun --silent details --chrome 2>&1 | tee "$RUNNER_TEMP/details.log"
 
+      # After the details, which set the ids the photos are named after. Any that fail aren't raised
+      # as an issue: the site shows the original photo instead.
+      - name: Shrink photos
+        continue-on-error: true
+        run: bun --silent photos
+
       - name: Commit what was fetched
         run: |
-          git add public/recipes-dinner.json public/recipes
+          git add public/recipes-dinner.json public/recipes public/photos
           if git diff --cached --quiet; then
             echo "Nothing new to commit"
             exit 0

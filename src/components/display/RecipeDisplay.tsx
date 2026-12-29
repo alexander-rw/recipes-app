@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { shuffle } from "lodash";
+import shuffle from "lodash/shuffle";
 import { alpha, Box, Button, Chip, LinearProgress, Stack, Typography } from "@mui/material";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { loadRecipesAsync, selectRecipes } from "../../features/recipes/recipeSlice";
 import { headerFont } from "../../styles/mui/theme";
 import { Diet, Recipe } from "../../types/Recipe";
 import { RecipeBrowser } from "./RecipeBrowser";
+import { photoSources, usePhoto } from "../../app/photo";
 import { openRecipe } from "../../app/route";
 
 // How long each recipe stays up, overridable with ?interval=<seconds>
@@ -44,7 +45,7 @@ const chipSx = {
 };
 
 const Slide = ({ recipe }: { recipe: Recipe }) => {
-  const [imageFailed, setImageFailed] = useState(false);
+  const photo = usePhoto(recipe, 1280);
   const diet = recipe.diet && DIET_LABELS[recipe.diet];
 
   return (
@@ -58,13 +59,13 @@ const Slide = ({ recipe }: { recipe: Recipe }) => {
       "@keyframes slideIn": { from: { opacity: 0 }, to: { opacity: 1 } },
     }}>
       <Box sx={{ minHeight: 0, bgcolor: "divider", overflow: "hidden" }}>
-        {recipe.image && !imageFailed && (
+        {photo.src && (
           <Box
             component="img"
-            src={recipe.image}
+            src={photo.src}
             alt=""
             referrerPolicy="no-referrer"
-            onError={() => setImageFailed(true)}
+            onError={photo.onError}
             sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
           />
         )}
@@ -169,10 +170,11 @@ export const RecipeDisplay = ({ browsing, onBrowse, covered }: RecipeDisplayProp
   // Load the next photo early so it doesn't pop in
   useEffect(() => {
     const next = order[(index + 1) % Math.max(order.length, 1)];
-    if (next?.image) {
+    const [src] = next ? photoSources(next, 1280) : [];
+    if (src) {
       const img = new Image();
       img.referrerPolicy = "no-referrer";
-      img.src = next.image;
+      img.src = src;
     }
   }, [order, index]);
 

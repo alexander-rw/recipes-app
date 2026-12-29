@@ -27,7 +27,7 @@ export const RandomRecipe = () => {
         </DialogTitle>
         <DialogContent>
           {/* Keyed so a new pick resets the card's image state */}
-          {chosenRecipe && <SingleRecipe key={chosenRecipe.href} {...chosenRecipe} />}
+          {chosenRecipe && <SingleRecipe key={chosenRecipe.href} recipe={chosenRecipe} />}
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
           <Button color="secondary" onClick={() => setIsOpen(false)}>Close</Button>

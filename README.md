@@ -54,16 +54,19 @@ and test runner, not this project's scripts. The Create React App commands (`sta
    - gives the recipe an `id`, which names its page (`#recipe/<id>`) and its details file,
    - fetches its photo into `image` (`bun images`),
    - saves its ingredients and method to `public/recipes/<id>.json` (`bun details --chrome`),
+   - saves small copies of the photo to `public/photos` (`bun photos`), which the site shows instead
+     of the full-size original,
    - tags it with its main ingredients (`keyIngredients`), for the ingredient filter,
    - and commits the results.
 
    If a photo or recipe can't be fetched, it opens a GitHub issue (or comments on the open one) with
    what went wrong.
 
-You can run the same scripts locally. Both only fetch recipes that don't have the data yet:
+You can run the same scripts locally. They only fetch recipes that don't have the data yet:
 
 ```sh
 bun images            # --force to refetch every photo
+bun photos            # shrink new or changed photos; --force to redo every one
 bun details           # --force to refetch everything
 bun details --chrome  # also retry pages that block plain requests, through a Chrome
                       # started with --remote-debugging-port=9222
@@ -73,7 +76,7 @@ bun ingredients       # re-tag main ingredients, after changing the list in
 
 ### When a recipe can't be fetched
 
-- **No photo**: add an `image` URL to the recipe by hand.
+- **No photo**: add an `image` URL to the recipe by hand, then run `bun photos`.
 - **No ingredients or method**: write `public/recipes/<id>.json` yourself and add
   `"addedByHand": true`, so the script never replaces it:
 
@@ -179,10 +182,11 @@ src/
     places/     Places to eat in London
     display/    The kitchen slideshow, its recipe browser and the now-playing card
   styles/       MUI themes (the display has its own, brighter for the kitchen screen)
-scripts/        bun images / bun details / bun ingredients / bun places (and place-tags.json)
+scripts/        bun images / bun photos / bun details / bun ingredients / bun places (and place-tags.json)
 public/
   recipes-dinner.json   The recipe list
   recipes/<id>.json     Each recipe's ingredients and method
+  photos/               Small copies of the recipe photos, from bun photos
   meals.json            Meals for the world map
   places.json           Places to eat, from bun places
 ```

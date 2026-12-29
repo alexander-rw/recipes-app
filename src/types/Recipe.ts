@@ -11,6 +11,8 @@ export type Recipe = {
   diet?: Diet;
   // Preview image from the recipe page's og:image, filled in by `bun images`
   image?: string;
+  // File name of our small copies of `image` in public/photos, set by `bun photos`
+  photo?: string;
   // Main ingredients, such as "Chicken" or "Tofu", for the ingredient filter; set by `bun ingredients`
   keyIngredients?: string[];
 }

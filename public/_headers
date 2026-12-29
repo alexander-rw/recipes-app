@@ -1,0 +1,9 @@
+# Cloudflare serves these with the site. Everything else is checked for changes on each visit.
+
+# Built files have a hash of their contents in their names
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Named after a hash of the original photo's URL
+/photos/*
+  Cache-Control: public, max-age=2592000

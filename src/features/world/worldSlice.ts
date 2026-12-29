@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSelector, createSlice, PayloadAction } from '@reduxjs/toolkit';
-import axios from 'axios';
+import { getRequiredJson } from '../../app/getJson';
 import { RootState } from '../../app/store';
 import { CountryStatus, Meal } from '../../types/Meal';
 import { Continent, CONTINENTS, COUNTRIES, Country } from './countries';
@@ -37,10 +37,7 @@ export interface ProgressCount {
 
 export const loadMealsAsync = createAsyncThunk(
   'world/loadMeals',
-  async (): Promise<Meal[]> => {
-    const response = await axios.get(mealsUrl);
-    return response.data.meals as Meal[];
-  }
+  async (): Promise<Meal[]> => (await getRequiredJson<{ meals: Meal[] }>(mealsUrl)).meals
 );
 
 export const worldSlice = createSlice({

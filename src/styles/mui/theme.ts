@@ -27,7 +27,7 @@ const blush = '#eee5e5';
 const leaf = '#3d7a3a';
 const mustard = '#e8b10d';
 
-export const bodyFont = '"Commissioner", "Helvetica Neue", Arial, sans-serif';
+export const bodyFont = '"Commissioner Variable", "Helvetica Neue", Arial, sans-serif';
 export const headerFont = '"Bagel Fat One", "Arial Black", sans-serif';
 
 const themeOptions: ThemeOptions = {

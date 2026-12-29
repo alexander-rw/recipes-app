@@ -1,3 +1,4 @@
+import { lazy, Suspense, useEffect } from "react";
 import { BeanHeader } from "../beanheader/BeanHeader";
 import { RecipeList } from "../recipes/RecipeList";
 import CssBaseline from '@mui/material/CssBaseline';
@@ -8,8 +9,6 @@ import { Tab, Tabs } from "@mui/material";
 import { displayTheme, theme } from "../../styles/mui/theme";
 import { ThemeProvider } from "@mui/material/styles";
 import { RecipeFilters } from "../filters/RecipeFilters";
-import { WorldView } from "../world/WorldView";
-import { PlacesView } from "../places/PlacesView";
 import { RecipeDisplay } from "../display/RecipeDisplay";
 import { RecipePage } from "../recipe/RecipePage";
 import { NowPlaying, spotifyEnabled } from "../display/NowPlaying";
@@ -18,9 +17,32 @@ import { navigate, useRoute, View } from "../../app/route";
 
 import "../../styles/index.css";
 
+// Kept out of the main bundle, as most visits only want the recipes. The kitchen display stays in
+// it, so the screen never needs another download after it starts.
+const loadWorldView = () => import("../world/WorldView");
+const loadPlacesView = () => import("../places/PlacesView");
+const WorldView = lazy(() => loadWorldView().then(m => ({ default: m.WorldView })));
+const PlacesView = lazy(() => loadPlacesView().then(m => ({ default: m.PlacesView })));
+
+// How long after opening the site to fetch the other tabs, so they're ready when tapped
+const PRELOAD_DELAY_MS = 3000;
+
 export const App = () => {
   const route = useRoute();
   const { view, recipeId } = route;
+
+  const isDisplay = view === "display";
+  useEffect(() => {
+    if (isDisplay) {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      // If this fails, opening the tab tries again
+      loadWorldView().catch(() => {});
+      loadPlacesView().catch(() => {});
+    }, PRELOAD_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [isDisplay]);
 
   const changeView = (next: View) => navigate({ view: next, browsing: false, recipeId: null });
 
@@ -80,8 +102,10 @@ export const App = () => {
                 <RecipeList />
               </>
             )}
-            {view === "world" && <WorldView />}
-            {view === "eat" && <PlacesView />}
+            <Suspense fallback={null}>
+              {view === "world" && <WorldView />}
+              {view === "eat" && <PlacesView />}
+            </Suspense>
           </Grid>
         </Container>
         {recipePage}

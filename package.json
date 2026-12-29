@@ -13,14 +13,16 @@
     "images": "bun scripts/fetch-recipe-images.js",
     "details": "bun scripts/fetch-recipe-details.js",
     "ingredients": "bun scripts/tag-ingredients.js",
+    "photos": "bun scripts/shrink-photos.js",
     "places": "bun scripts/fetch-places.js"
   },
   "dependencies": {
     "@emotion/react": "^11.9.3",
     "@emotion/styled": "^11.9.3",
+    "@fontsource-variable/commissioner": "^6.0.1",
+    "@fontsource/bagel-fat-one": "^6.0.1",
     "@mui/material": "^5.8.6",
     "@reduxjs/toolkit": "^1.8.1",
-    "axios": "^0.27.2",
     "d3-geo": "3.1.1",
     "lodash": "^4.17.21",
     "maplibre-gl": "4.7.1",
@@ -44,6 +46,7 @@
     "@types/react-dom": "^18.0.2",
     "@types/topojson-client": "3.1.5",
     "jsdom": "^16.7.0",
+    "sharp": "^0.35.6",
     "typescript": "^4.6.0"
   },
   "eslintConfig": {

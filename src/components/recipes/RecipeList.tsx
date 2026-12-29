@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { startTransition, useDeferredValue, useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import {
   loadRecipesAsync,
@@ -24,6 +24,11 @@ const SORT_OPTIONS: { value: RecipeSort; label: string }[] = [
   { value: "timeDesc", label: "Cook time (longest)" },
 ];
 
+// Enough cards to fill any screen, drawn first so they don't wait for the rest
+const FIRST_CARDS = 16;
+// Photos loaded straight away; the others load as they're scrolled to
+const EAGER_PHOTOS = 4;
+
 export const RecipeList = () => {
   const recipes = useAppSelector(selectSortedRecipes);
   const totalCount = useAppSelector(selectRecipes).recipes.length;
@@ -31,10 +36,19 @@ export const RecipeList = () => {
   const sortBy = useAppSelector(selectSortBy);
   const { search } = useAppSelector(selectFilters);
   const dispatch = useAppDispatch();
+  // The cards catch up in the background, so typing and dragging sliders stay smooth
+  const listed = useDeferredValue(recipes);
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     dispatch(loadRecipesAsync());
   }, [dispatch]);
+
+  useEffect(() => {
+    if (isLoaded) {
+      startTransition(() => setShowAll(true));
+    }
+  }, [isLoaded]);
 
   return (
     <Grid container item xs={12} spacing={1}>
@@ -75,9 +89,9 @@ export const RecipeList = () => {
           <Typography variant="h6">No recipes match these filters</Typography>
         </Grid>
       )}
-      {recipes.map(r => (
+      {(showAll ? listed : recipes.slice(0, FIRST_CARDS)).map((r, i) => (
         <Grid container item xs={12} sm={6} md={4} lg={3} justifyContent="space-evenly" alignItems="stretch" key={r.name}>
-          <SingleRecipe {...r} />
+          <SingleRecipe recipe={r} eager={i < EAGER_PHOTOS} />
         </Grid>
       ))}
     </Grid>

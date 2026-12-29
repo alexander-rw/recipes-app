@@ -24,12 +24,8 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Commissioner:wght@200;300;400;600&display=swap"
-    />
+    <!-- The recipe list, fetched alongside the JavaScript rather than after it -->
+    <link rel="preload" href="%PUBLIC_URL%/recipes-dinner.json" as="fetch" crossorigin />
     <title>Recipe Generator</title>
   </head>
   <body>

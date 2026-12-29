@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { memo } from 'react';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
 import CardMedia from '@mui/material/CardMedia';
 import { Box, Button, CardActions, Typography } from '@mui/material';
 import { Recipe } from '../../types/Recipe';
+import { usePhoto } from '../../app/photo';
 import { openRecipe } from '../../app/route';
 
 const IMAGE_ASPECT_RATIO = "16 / 10";
@@ -21,20 +22,28 @@ const NoPreview = () => (
   </Box>
 );
 
-export const SingleRecipe = (recipe: Recipe) => {
-  const [imageFailed, setImageFailed] = useState(false);
+interface SingleRecipeProps {
+  recipe: Recipe;
+  // On screen from the start, so its photo shouldn't wait to be scrolled to
+  eager?: boolean;
+}
+
+// Memoised, as there are hundreds of these and the list renders on every search keystroke
+export const SingleRecipe = memo(({ recipe, eager = false }: SingleRecipeProps) => {
+  const photo = usePhoto(recipe, 640);
 
   return (
     <Card variant="outlined" sx={{ width: "100%", display: "flex", flexDirection: "column" }}>
-      {recipe.image && !imageFailed
+      {photo.src
         ? <CardMedia
             component="img"
-            image={recipe.image}
+            image={photo.src}
             alt=""
-            loading="lazy"
+            loading={eager ? "eager" : "lazy"}
+            decoding="async"
             // Some sites block images requested from other sites' pages
             referrerPolicy="no-referrer"
-            onError={() => setImageFailed(true)}
+            onError={photo.onError}
             sx={{ aspectRatio: IMAGE_ASPECT_RATIO, objectFit: "cover" }}
           />
         : <NoPreview />}
@@ -52,4 +61,4 @@ export const SingleRecipe = (recipe: Recipe) => {
       </CardActions>
     </Card>
   );
-};
+});

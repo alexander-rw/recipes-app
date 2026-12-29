@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 import { Box, Tooltip } from "@mui/material";
 import { Recipe } from "../../types/Recipe";
 
@@ -9,14 +9,16 @@ type CookTimeHistogramProps = {
   min: number;
   max: number;
   step: number;
-  selectedRange: [number, number];
+  // The part of the range the slider has selected
+  from: number;
+  to: number;
   // When true, the last bar also holds every recipe longer than `max`
   isCapped: boolean;
 };
 
 // One bar per slider step, centred on that step so the bars line up with the
 // slider below. Each recipe counts towards the step nearest its cook time.
-export const CookTimeHistogram = ({ recipes, min, max, step, selectedRange, isCapped }: CookTimeHistogramProps) => {
+export const CookTimeHistogram = memo(({ recipes, min, max, step, from, to, isCapped }: CookTimeHistogramProps) => {
   const counts = useMemo(() => {
     const bins = new Array(Math.floor((max - min) / step) + 1).fill(0);
     recipes.forEach(r => {
@@ -35,7 +37,6 @@ export const CookTimeHistogram = ({ recipes, min, max, step, selectedRange, isCa
 
   const tallest = Math.max(1, ...counts);
   const binWidth = (step / span) * 100;
-  const [from, to] = selectedRange;
 
   return (
     <Box
@@ -85,4 +86,4 @@ export const CookTimeHistogram = ({ recipes, min, max, step, selectedRange, isCa
       })}
     </Box>
   );
-};
+});

@@ -11,7 +11,7 @@ export const BeanHeader = () => (
       justifyContent="center"
       spacing={{ xs: 1, sm: 4 }}
     >
-      <img src="./android-chrome-192x192.png" alt="a white cat called Bean" style={{ maxWidth: "100%" }} />
+      <img src="./bean.webp" alt="a white cat called Bean" style={{ maxWidth: "100%" }} />
       <Typography variant="h2" color="primary" sx={{ fontFamily: headerFont, fontWeight: 400 }}>Hungry?</Typography>
     </Stack>
   </Grid>

@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import {
   Box,
   Button,
@@ -13,6 +12,8 @@ import {
   Typography,
 } from "@mui/material";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import { getJson } from "../../app/getJson";
+import { usePhoto } from "../../app/photo";
 import { closeRecipe } from "../../app/route";
 import { loadRecipesAsync, selectRecipes } from "../../features/recipes/recipeSlice";
 import { headerFont } from "../../styles/mui/theme";
@@ -33,14 +34,9 @@ const useRecipeDetails = (id: string): [DetailsState, () => void] => {
   useEffect(() => {
     let current = true;
     setState({ status: "loading" });
-    axios.get(`./recipes/${id}.json`)
-      // The dev server answers unknown paths with the app's HTML, so check it's really a recipe
-      .then(({ data }) => current && setState(
-        Array.isArray(data?.ingredients) ? { status: "loaded", details: data } : { status: "missing" }
-      ))
-      .catch(error => current && setState(
-        axios.isAxiosError(error) && error.response?.status === 404 ? { status: "missing" } : { status: "failed" }
-      ));
+    getJson<RecipeDetails>(`./recipes/${id}.json`)
+      .then(details => current && setState(details ? { status: "loaded", details } : { status: "missing" }))
+      .catch(() => current && setState({ status: "failed" }));
     return () => { current = false; };
   }, [id, attempt]);
 
@@ -169,7 +165,7 @@ const Method = ({ groups }: { groups: RecipeDetails["method"] }) => {
 const RecipeBody = ({ recipe, kitchen }: { recipe: Recipe; kitchen: boolean }) => {
   const compact = kitchen ? KITCHEN_LANDSCAPE : SHORT_LANDSCAPE;
   const [details, retry] = useRecipeDetails(recipe.id);
-  const [imageFailed, setImageFailed] = useState(false);
+  const photo = usePhoto(recipe, 1280);
   const site = details.status === "loaded" ? details.details.source : hostname(recipe.href);
   const byline = details.status === "loaded" && details.details.author && details.details.author !== site
     ? `${details.details.author} · ${site}`
@@ -190,13 +186,13 @@ const RecipeBody = ({ recipe, kitchen }: { recipe: Recipe; kitchen: boolean }) =
         // A small photo beside the name, so the ingredients start on the first screen
         [compact]: { gridTemplateColumns: "1fr 3fr", gap: 3 },
       }}>
-        {recipe.image && !imageFailed && (
+        {photo.src && (
           <Box
             component="img"
-            src={recipe.image}
+            src={photo.src}
             alt=""
             referrerPolicy="no-referrer"
-            onError={() => setImageFailed(true)}
+            onError={photo.onError}
             sx={{ width: "100%", aspectRatio: "16 / 10", objectFit: "cover", borderRadius: 1, display: "block" }}
           />
         )}

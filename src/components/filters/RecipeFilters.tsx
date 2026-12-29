@@ -1,3 +1,4 @@
+import { memo, useDeferredValue } from "react";
 import { Autocomplete, Box, Button, Chip, Slider, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material";
 import Grid from '@mui/material/Grid';
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
@@ -9,6 +10,7 @@ import {
   selectIngredientOptions,
   selectMealTypes,
   selectRecipesForCookTimeFilter,
+  IngredientOption,
   setCookTimeRange,
   setDietFilter,
   setIngredientFilter,
@@ -23,14 +25,53 @@ const DIET_OPTIONS: { value: DietFilter; label: string }[] = [
   { value: "vegan", label: "Vegan" },
 ];
 
+// Memoised apart from the rest of the filters, which render on every search keystroke
+const IngredientFilter = memo(({ options, selected }: { options: IngredientOption[]; selected: string[] }) => {
+  const dispatch = useAppDispatch();
+  const counts = new Map(options.map(o => [o.name, o.count]));
+
+  return (
+    <Autocomplete
+      multiple
+      filterSelectedOptions
+      size="small"
+      options={options.map(o => o.name)}
+      value={selected}
+      onChange={(_, value) => dispatch(setIngredientFilter(value))}
+      noOptionsText="No other ingredients in these recipes"
+      renderOption={(props, name) => (
+        <li {...props} key={name}>
+          <Box component="span" sx={{ flex: 1 }}>{name}</Box>
+          <Typography component="span" variant="body2" color="text.secondary">
+            {counts.get(name)}
+          </Typography>
+        </li>
+      )}
+      renderTags={(value, getTagProps) =>
+        value.map((name, index) => (
+          <Chip {...getTagProps({ index })} key={name} label={name} color="secondary" size="small" />
+        ))
+      }
+      renderInput={params => (
+        <TextField
+          {...params}
+          color="secondary"
+          placeholder={selected.length === 0 ? "e.g. chicken, tofu, spinach" : ""}
+          inputProps={{ ...params.inputProps, "aria-labelledby": "ingredients-label" }}
+        />
+      )}
+      sx={{ maxWidth: 480 }}
+    />
+  );
+});
+
 export const RecipeFilters = () => {
   const dispatch = useAppDispatch();
   const mealTypes = useAppSelector(selectMealTypes);
-  const cookTimeRecipes = useAppSelector(selectRecipesForCookTimeFilter);
+  const cookTimeRecipes = useDeferredValue(useAppSelector(selectRecipesForCookTimeFilter));
   const { min: minTime, max: maxTime, isCapped } = useAppSelector(selectCookTimeBounds);
-  const ingredientOptions = useAppSelector(selectIngredientOptions);
+  const ingredientOptions = useDeferredValue(useAppSelector(selectIngredientOptions));
   const { search, mealTypes: selectedMealTypes, diet, cookTimeRange, ingredients } = useAppSelector(selectFilters);
-  const ingredientCounts = new Map(ingredientOptions.map(o => [o.name, o.count]));
 
   const [fromTime, toTime] = cookTimeRange ?? [minTime, null];
   const sliderTo = toTime ?? maxTime;
@@ -83,37 +124,7 @@ export const RecipeFilters = () => {
           </Box>
           <Box>
             <Typography gutterBottom id="ingredients-label">Ingredients</Typography>
-            <Autocomplete
-              multiple
-              filterSelectedOptions
-              size="small"
-              options={ingredientOptions.map(o => o.name)}
-              value={ingredients}
-              onChange={(_, value) => dispatch(setIngredientFilter(value))}
-              noOptionsText="No other ingredients in these recipes"
-              renderOption={(props, name) => (
-                <li {...props} key={name}>
-                  <Box component="span" sx={{ flex: 1 }}>{name}</Box>
-                  <Typography component="span" variant="body2" color="text.secondary">
-                    {ingredientCounts.get(name)}
-                  </Typography>
-                </li>
-              )}
-              renderTags={(value, getTagProps) =>
-                value.map((name, index) => (
-                  <Chip {...getTagProps({ index })} key={name} label={name} color="secondary" size="small" />
-                ))
-              }
-              renderInput={params => (
-                <TextField
-                  {...params}
-                  color="secondary"
-                  placeholder={ingredients.length === 0 ? "e.g. chicken, tofu, spinach" : ""}
-                  inputProps={{ ...params.inputProps, "aria-labelledby": "ingredients-label" }}
-                />
-              )}
-              sx={{ maxWidth: 480 }}
-            />
+            <IngredientFilter options={ingredientOptions} selected={ingredients} />
           </Box>
         </Stack>
       </Grid>
@@ -127,7 +138,8 @@ export const RecipeFilters = () => {
             min={minTime}
             max={maxTime}
             step={COOK_TIME_STEP}
-            selectedRange={[fromTime, sliderTo]}
+            from={fromTime}
+            to={sliderTo}
             isCapped={isCapped}
           />
           <Slider

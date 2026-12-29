@@ -1,8 +1,9 @@
 import { createAsyncThunk, createSelector, createSlice, PayloadAction } from '@reduxjs/toolkit';
-import axios from 'axios';
+import { getRequiredJson } from '../../app/getJson';
 import { RootState } from '../../app/store';
 import { Diet, Recipe } from '../../types/Recipe';
-import { sample, uniq } from "lodash";
+import sample from "lodash/sample";
+import uniq from "lodash/uniq";
 
 const recipesUrl = "./recipes-dinner.json";
 
@@ -96,9 +97,8 @@ const filterRecipes = (recipes: Recipe[], { search, mealTypes, diet, cookTimeRan
 export const loadRecipesAsync = createAsyncThunk(
   'recipes/loadRecipes',
   async (): Promise<Recipe[]> => {
-    const response = await axios.get(recipesUrl);
     // The value we return becomes the `fulfilled` action payload
-    return response.data.recipes as Recipe[];
+    return (await getRequiredJson<{ recipes: Recipe[] }>(recipesUrl)).recipes;
   },
   // Several views ask for the recipes; once they're loaded there's no need to fetch them again
   { condition: (_, { getState }) => !(getState() as RootState).recipes.isLoaded }

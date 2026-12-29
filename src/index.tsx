@@ -4,6 +4,10 @@ import { Provider } from 'react-redux';
 import { store } from './app/store';
 import { App } from './components/app/App';
 
+import '@fontsource-variable/commissioner/wght.css';
+import '@fontsource/bagel-fat-one/latin.css';
+import '@fontsource/bagel-fat-one/latin-ext.css';
+
 const container = document.getElementById('root')!;
 const root = createRoot(container);
 

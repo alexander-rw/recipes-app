@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import axios from "axios";
 import Grid from "@mui/material/Grid";
 import {
   Alert,
@@ -18,6 +17,7 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
+import { getRequiredJson } from "../../app/getJson";
 import { alpha } from "@mui/material/styles";
 import { Place, PlaceType, Region } from "../../types/Place";
 import type { MapBounds } from "./PlacesMap";
@@ -187,8 +187,8 @@ export const PlacesView = () => {
   const scrollToCard = useRef(false);
 
   useEffect(() => {
-    axios.get(placesUrl)
-      .then(response => setPlaces(response.data.places as Place[]))
+    getRequiredJson<{ places: Place[] }>(placesUrl)
+      .then(data => setPlaces(data.places))
       .catch(() => setLoadFailed(true));
   }, []);
 
