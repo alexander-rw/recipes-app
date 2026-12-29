@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, memo, startTransition, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import Grid from "@mui/material/Grid";
 import {
   Alert,
@@ -17,17 +17,21 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
-import { getRequiredJson } from "../../app/getJson";
 import { alpha } from "@mui/material/styles";
 import { Place, PlaceType, Region } from "../../types/Place";
 import type { MapBounds } from "./PlacesMap";
+import { loadedPlaces, loadPlaces } from "./loadPlaces";
 import { DAY_NAMES, hoursSummary, isOpenAt, weekHours } from "./openingHours";
 import { placeEmoji, PRICE_HINTS, priceLabel, TYPE_COLORS, TYPE_LABELS, typeColor } from "./placeStyle";
 
-// The map library is big, so it only downloads when this tab is opened
-const PlacesMap = lazy(() => import("./PlacesMap"));
+// The map library is big, so it's kept apart from the list. The browser downloads it when it has
+// nothing better to do, and only runs it once this tab is opened.
+const PlacesMap = lazy(() => import(/* webpackPrefetch: true */ "./PlacesMap"));
 
-const placesUrl = "./places.json";
+// Cards are drawn this many at a time as the list is scrolled: all 400 or so at once freezes a phone
+// for seconds
+const CARDS_AT_A_TIME = 24;
+
 const listUrl = "https://maps.app.goo.gl/fgfBsvrhSPUmbPjD8";
 
 // The filter buttons. Markets, shops and the odd one out share one, as there are only a few of each
@@ -82,10 +86,10 @@ interface CardProps {
   distance?: number;
   now: Date;
   selected: boolean;
-  onSelect: () => void;
+  onSelect: (id: string) => void;
 }
 
-const PlaceCard = ({ place, distance, now, selected, onSelect }: CardProps) => {
+const PlaceCard = memo(({ place, distance, now, selected, onSelect }: CardProps) => {
   const color = typeColor(place);
   const hours = hoursSummary(place, now);
   return (
@@ -103,7 +107,7 @@ const PlaceCard = ({ place, distance, now, selected, onSelect }: CardProps) => {
         "&:hover": { transform: "translateY(-2px)", boxShadow: `0 6px 16px ${alpha(color, 0.18)}` },
       }}
     >
-      <CardActionArea onClick={onSelect} sx={{ flexGrow: 1, display: "flex", flexDirection: "column", alignItems: "stretch" }}>
+      <CardActionArea onClick={() => onSelect(place.id)} sx={{ flexGrow: 1, display: "flex", flexDirection: "column", alignItems: "stretch" }}>
         {/* A band in the colour of the kind of place, with an emoji for its food */}
         <Box
           sx={{
@@ -158,12 +162,14 @@ const PlaceCard = ({ place, distance, now, selected, onSelect }: CardProps) => {
       </Box>
     </Card>
   );
-};
+});
 
 export const PlacesView = () => {
-  const [places, setPlaces] = useState<Place[] | null>(null);
+  const [places, setPlaces] = useState<Place[] | null>(loadedPlaces);
   const [loadFailed, setLoadFailed] = useState(false);
   const [search, setSearch] = useState("");
+  // The list and map catch up in the background, so typing stays smooth
+  const query = useDeferredValue(search);
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("all");
   const [region, setRegion] = useState<Region | "">("");
   const [prices, setPrices] = useState<number[]>([]);
@@ -187,8 +193,8 @@ export const PlacesView = () => {
   const scrollToCard = useRef(false);
 
   useEffect(() => {
-    getRequiredJson<{ places: Place[] }>(placesUrl)
-      .then(data => setPlaces(data.places))
+    loadPlaces()
+      .then(setPlaces)
       .catch(() => setLoadFailed(true));
   }, []);
 
@@ -214,7 +220,7 @@ export const PlacesView = () => {
   const indexed = useMemo(() => (places ?? []).map(place => ({ place, text: searchText(place) })), [places]);
 
   const results = useMemo(() => {
-    const words = normalise(search).split(/\s+/).filter(Boolean);
+    const words = normalise(query).split(/\s+/).filter(Boolean);
     const types = TYPE_FILTERS.find(f => f.value === typeFilter)?.types;
     const openCheck: ((place: Place) => boolean) | null =
       openFilter === "now" ? place => isOpenAt(place, now.getDay(), now.getHours() * 60 + now.getMinutes()) === true
@@ -234,7 +240,7 @@ export const PlacesView = () => {
     if (sort === "cheapest") return matching.sort((a, b) => (a.place.price ?? 5) - (b.place.price ?? 5));
     // The list comes newest first
     return matching;
-  }, [indexed, search, typeFilter, region, prices, openFilter, openDay, openTime, now, sort, here]);
+  }, [indexed, query, typeFilter, region, prices, openFilter, openDay, openTime, now, sort, here]);
 
   // The map shows every place that matches the filters; the list can be narrowed to the ones in view
   const resultPlaces = useMemo(() => results.map(r => r.place), [results]);
@@ -250,12 +256,55 @@ export const PlacesView = () => {
     return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([cuisine]) => cuisine);
   }, [places]);
 
-  // A pin was clicked: show its card
+  // Starting the map holds up the page, so let the first cards appear before it
+  const [showMap, setShowMap] = useState(false);
+  const hasPlaces = places != null;
+  useEffect(() => {
+    if (!hasPlaces) return;
+    let timer: number | undefined;
+    const frame = requestAnimationFrame(() => { timer = window.setTimeout(() => setShowMap(true)); });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
+  }, [hasPlaces]);
+
+  const [cardLimit, setCardLimit] = useState(CARDS_AT_A_TIME);
+  const listEnd = useRef<HTMLDivElement>(null);
+  const hasMoreCards = listed.length > cardLimit;
+
+  // Draw more cards well before the end of the list is scrolled to
+  useEffect(() => {
+    if (!hasMoreCards || !listEnd.current) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) {
+        startTransition(() => setCardLimit(limit => limit + CARDS_AT_A_TIME));
+      }
+    }, { rootMargin: "1500px" });
+    observer.observe(listEnd.current);
+    return () => observer.disconnect();
+  }, [hasMoreCards, cardLimit]);
+
+  const selectPin = (id: string) => {
+    scrollToCard.current = true;
+    setSelectedId(id);
+    // Its card may be further down than has been drawn yet
+    const position = listed.findIndex(({ place }) => place.id === id) + 1;
+    startTransition(() => setCardLimit(limit => Math.max(limit, position)));
+  };
+  const selectCard = useCallback((id: string) => {
+    scrollToCard.current = false;
+    setSelectedId(id);
+  }, []);
+
+  // A pin was clicked: show its card, once it's been drawn
   useEffect(() => {
     if (!selectedId || !scrollToCard.current) return;
+    const card = document.getElementById(`place-${selectedId}`);
+    if (!card) return;
     scrollToCard.current = false;
-    document.getElementById(`place-${selectedId}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [selectedId]);
+    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [selectedId, cardLimit]);
 
   const isFiltered = search !== "" || typeFilter !== "all" || region !== "" || prices.length > 0 || openFilter !== "any";
   const clearFilters = () => {
@@ -434,16 +483,13 @@ export const PlacesView = () => {
       <Grid item xs={12} md={5} lg={4} sx={{ order: { md: 2 } }}>
         <Box sx={{ position: { md: "sticky" }, top: { md: 16 }, height: { xs: 320, md: "calc(100vh - 32px)" } }}>
           <Suspense fallback={null}>
-            <PlacesMap
+            {showMap && <PlacesMap
               places={resultPlaces}
               selectedId={selectedId}
               here={here}
               onBoundsChange={setBounds}
-              onSelect={id => {
-                scrollToCard.current = true;
-                setSelectedId(id);
-              }}
-            />
+              onSelect={selectPin}
+            />}
           </Suspense>
         </Box>
       </Grid>
@@ -455,17 +501,18 @@ export const PlacesView = () => {
             </Typography>
           </Grid>
         )}
-        {listed.map(({ place, distance }) => (
+        {listed.slice(0, cardLimit).map(({ place, distance }) => (
           <Grid container item xs={12} sm={6} lg={4} alignItems="stretch" key={place.id}>
             <PlaceCard
               place={place}
               distance={distance}
               now={now}
               selected={place.id === selectedId}
-              onSelect={() => setSelectedId(place.id)}
+              onSelect={selectCard}
             />
           </Grid>
         ))}
+        {hasMoreCards && <Grid item xs={12} ref={listEnd} />}
       </Grid>
     </Grid>
   );

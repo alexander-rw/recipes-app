@@ -61,6 +61,50 @@ const colorExpression = [
   TYPE_COLORS.other,
 ] as unknown as maplibregl.ExpressionSpecification;
 
+type Style = maplibregl.StyleSpecification;
+
+// Changes Positron before it's drawn, so nothing hidden is loaded and nothing is drawn twice. The
+// pins are part of it, so they show without waiting for the streets.
+const siteStyle = (style: Style, places: Place[]): Style => ({
+  ...style,
+  sources: { ...style.sources, places: { type: "geojson", data: toGeoJson(places) } },
+  layers: [
+    ...style.layers.filter(layer => !HIDDEN_LAYERS.includes(layer.id)).map(layer => {
+      const paint = PAINT.filter(([id]) => id === layer.id).map(([, property, value]) => [property, value]);
+      return paint.length === 0
+        ? layer
+        : { ...layer, paint: { ...layer.paint, ...Object.fromEntries(paint) } } as typeof layer;
+    }),
+    {
+      id: "places",
+      type: "circle",
+      source: "places",
+      paint: {
+        "circle-color": colorExpression,
+        // Bigger as you zoom in, and bigger still for the chosen place
+        "circle-radius": [
+          "interpolate", ["linear"], ["zoom"],
+          10, ["case", ["boolean", ["feature-state", "selected"], false], 9, 4.5],
+          14, ["case", ["boolean", ["feature-state", "selected"], false], 12, 7],
+        ],
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": ["case", ["boolean", ["feature-state", "selected"], false], 3, 1.5],
+        "circle-opacity": 0.9,
+      },
+    },
+  ],
+});
+
+const FIT = { padding: 32, maxZoom: 15 };
+
+// Around the middle 95% of places, so one far-out place (Croydon, Cheam) doesn't shrink everything else
+const boundsAround = (places: Place[]): LngLatBoundsLike => {
+  const lngs = places.map(p => p.lng).sort((a, b) => a - b);
+  const lats = places.map(p => p.lat).sort((a, b) => a - b);
+  const cut = places.length >= 20 ? Math.floor(places.length * 0.025) : 0;
+  return [[lngs[cut], lats[cut]], [lngs[lngs.length - 1 - cut], lats[lats.length - 1 - cut]]];
+};
+
 interface Props {
   places: Place[];
   selectedId: string | null;
@@ -90,14 +134,19 @@ const PlacesMap = ({ places, selectedId, onSelect, here, onBoundsChange }: Props
   const placesRef = useRef(places);
   placesRef.current = places;
   const [ready, setReady] = useState(false);
+  // The places the pins and position were last set for
+  const drawnRef = useRef<Place[] | null>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;
+    const initialPlaces = placesRef.current;
+    drawnRef.current = initialPlaces;
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: STYLE_URL,
-      center: LONDON,
-      zoom: 10.5,
+      // Starts where it'll stay, rather than moving there and loading a second lot of streets
+      ...(initialPlaces.length > 0
+        ? { bounds: boundsAround(initialPlaces), fitBoundsOptions: FIT }
+        : { center: LONDON, zoom: 10.5 }),
       attributionControl: { compact: true },
       // Scrolling the page shouldn't zoom the map; pinch and the buttons still do
       scrollZoom: false,
@@ -111,29 +160,10 @@ const PlacesMap = ({ places, selectedId, onSelect, here, onBoundsChange }: Props
     map.on("moveend", () => onBoundsChangeRef.current?.(boundsOf(map)));
 
     map.on("load", () => {
-      HIDDEN_LAYERS.forEach(id => map.getLayer(id) && map.setLayoutProperty(id, "visibility", "none"));
-      PAINT.forEach(([id, property, value]) => map.getLayer(id) && map.setPaintProperty(id, property, value));
       // The map credits start open and cover the bottom of a small map; they stay one tap away on the (i)
       map.getContainer().querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
-
-      map.addSource("places", { type: "geojson", data: toGeoJson(placesRef.current) });
-      map.addLayer({
-        id: "places",
-        type: "circle",
-        source: "places",
-        paint: {
-          "circle-color": colorExpression,
-          // Bigger as you zoom in, and bigger still for the chosen place
-          "circle-radius": [
-            "interpolate", ["linear"], ["zoom"],
-            10, ["case", ["boolean", ["feature-state", "selected"], false], 9, 4.5],
-            14, ["case", ["boolean", ["feature-state", "selected"], false], 12, 7],
-          ],
-          "circle-stroke-color": "#ffffff",
-          "circle-stroke-width": ["case", ["boolean", ["feature-state", "selected"], false], 3, 1.5],
-          "circle-opacity": 0.9,
-        },
-      });
+    });
+    map.once("style.load", () => {
       map.on("click", "places", e => {
         const id = e.features?.[0]?.properties?.id;
         if (id) onSelectRef.current(String(id));
@@ -143,6 +173,7 @@ const PlacesMap = ({ places, selectedId, onSelect, here, onBoundsChange }: Props
       onBoundsChangeRef.current?.(boundsOf(map));
       setReady(true);
     });
+    map.setStyle(STYLE_URL, { transformStyle: (_, style) => siteStyle(style, initialPlaces) });
 
     mapRef.current = map;
     return () => {
@@ -156,16 +187,13 @@ const PlacesMap = ({ places, selectedId, onSelect, here, onBoundsChange }: Props
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
+    if (drawnRef.current === places) return;
+    drawnRef.current = places;
     (map.getSource("places") as GeoJSONSource | undefined)?.setData(toGeoJson(places));
     if (places.length === 1) {
       map.easeTo({ center: [places[0].lng, places[0].lat], zoom: 15 });
     } else if (places.length > 1) {
-      // Fit to the middle 95% of places, so one far-out place (Croydon, Cheam) doesn't shrink everything else
-      const lngs = places.map(p => p.lng).sort((a, b) => a - b);
-      const lats = places.map(p => p.lat).sort((a, b) => a - b);
-      const cut = places.length >= 20 ? Math.floor(places.length * 0.025) : 0;
-      const bounds: LngLatBoundsLike = [[lngs[cut], lats[cut]], [lngs[lngs.length - 1 - cut], lats[lats.length - 1 - cut]]];
-      map.fitBounds(bounds, { padding: 32, maxZoom: 15, duration: 600 });
+      map.fitBounds(boundsAround(places), { ...FIT, duration: 600 });
     }
   }, [places, ready]);
 

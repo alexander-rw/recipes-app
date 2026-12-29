@@ -9,6 +9,7 @@ import { Tab, Tabs } from "@mui/material";
 import { displayTheme, theme } from "../../styles/mui/theme";
 import { ThemeProvider } from "@mui/material/styles";
 import { RecipeFilters } from "../filters/RecipeFilters";
+import { loadPlaces } from "../places/loadPlaces";
 import { RecipeDisplay } from "../display/RecipeDisplay";
 import { RecipePage } from "../recipe/RecipePage";
 import { NowPlaying, spotifyEnabled } from "../display/NowPlaying";
@@ -33,7 +34,11 @@ const reloadOnce = (error: unknown): Promise<never> => {
 // Kept out of the main bundle, as most visits only want the recipes. The kitchen display stays in
 // it, so the screen never needs another download after it starts.
 const loadWorldView = () => import("../world/WorldView");
-const loadPlacesView = () => import("../places/PlacesView");
+const loadPlacesView = () => {
+  // Alongside the code rather than after it; the tab itself says if this fails
+  loadPlaces().catch(() => {});
+  return import("../places/PlacesView");
+};
 const WorldView = lazy(() => loadWorldView().then(m => ({ default: m.WorldView })).catch(reloadOnce));
 const PlacesView = lazy(() => loadPlacesView().then(m => ({ default: m.PlacesView })).catch(reloadOnce));
 
