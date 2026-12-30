@@ -10,7 +10,7 @@ in `public/`. See `README.md` for what the site does and how its data files are 
 - `bun install` to install, `bun add <pkg>` / `bun add -d <pkg>` to add a dependency.
 - Run this project's `build` and `test` scripts with `bun run build` and `bun run test`. A bare
   `bun build` or `bun test` runs Bun's own bundler or test runner instead.
-- `bun start`, `bun images`, `bun photos`, `bun details`, `bun ingredients` and `bun places` are safe without
+- `bun start`, `bun images`, `bun photos`, `bun details`, `bun ingredients`, `bun places` and `bun world-map` are safe without
   `run`, since Bun has no built-in commands with those names.
 - Bun blocks dependency postinstall scripts it doesn't trust. The only ones blocked are core-js's
   donation banners, which the build doesn't need. Don't `bun pm trust` them.
@@ -28,6 +28,9 @@ in `public/`. See `README.md` for what the site does and how its data files are 
   `prestart` and `prebuild` scripts copy its worker into `public/` (gitignored). Don't switch back
   to the plain `maplibre-gl` import: CRA's Babel breaks its inlined worker in production builds
   ("_ is not defined"), although `bun start` works fine.
+
+- The world map's outlines are drawn beforehand: `src/features/world/worldMap.json` comes from
+  `bun world-map` (`scripts/draw-world-map.js`), so don't edit it by hand.
 
 ## Checking a change
 

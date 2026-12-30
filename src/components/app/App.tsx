@@ -10,6 +10,9 @@ import { displayTheme, theme } from "../../styles/mui/theme";
 import { ThemeProvider } from "@mui/material/styles";
 import { RecipeFilters } from "../filters/RecipeFilters";
 import { loadPlaces } from "../places/loadPlaces";
+import { loadWorldMap } from "../world/loadWorldMap";
+import { loadMealsAsync } from "../../features/world/worldSlice";
+import { store } from "../../app/store";
 import { RecipeDisplay } from "../display/RecipeDisplay";
 import { RecipePage } from "../recipe/RecipePage";
 import { NowPlaying, spotifyEnabled } from "../display/NowPlaying";
@@ -33,7 +36,12 @@ const reloadOnce = (error: unknown): Promise<never> => {
 
 // Kept out of the main bundle, as most visits only want the recipes. The kitchen display stays in
 // it, so the screen never needs another download after it starts.
-const loadWorldView = () => import("../world/WorldView");
+const loadWorldView = () => {
+  // The map and meals alongside the code rather than after it
+  loadWorldMap().catch(() => {});
+  store.dispatch(loadMealsAsync());
+  return import("../world/WorldView");
+};
 const loadPlacesView = () => {
   // Alongside the code rather than after it; the tab itself says if this fails
   loadPlaces().catch(() => {});

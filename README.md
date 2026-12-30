@@ -72,6 +72,7 @@ bun details --chrome  # also retry pages that block plain requests, through a Ch
                       # started with --remote-debugging-port=9222
 bun ingredients       # re-tag main ingredients, after changing the list in
                       # scripts/tag-ingredients.js (bun details does this too)
+bun world-map         # redraw the countries' outlines, only after changing the script
 ```
 
 ### When a recipe can't be fetched
@@ -182,7 +183,7 @@ src/
     places/     Places to eat in London
     display/    The kitchen slideshow, its recipe browser and the now-playing card
   styles/       MUI themes (the display has its own, brighter for the kitchen screen)
-scripts/        bun images / bun photos / bun details / bun ingredients / bun places (and place-tags.json)
+scripts/        bun images / bun photos / bun details / bun ingredients / bun places (and place-tags.json) / bun world-map
 public/
   recipes-dinner.json   The recipe list
   recipes/<id>.json     Each recipe's ingredients and method

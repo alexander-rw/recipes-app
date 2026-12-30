@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import Grid from '@mui/material/Grid';
 import { Button, MenuItem, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
@@ -21,6 +21,9 @@ import { CountryCard } from "./CountryCard";
 import { WorldMap } from "./WorldMap";
 import { WorldProgress } from "./WorldProgress";
 
+// Cards are drawn this many at a time as the list is scrolled, as all 195 at once is slow on a phone
+const CARDS_AT_A_TIME = 24;
+
 export const WorldView = () => {
   const dispatch = useAppDispatch();
   const allCountries = useAppSelector(selectCountryProgress);
@@ -34,6 +37,22 @@ export const WorldView = () => {
   useEffect(() => {
     dispatch(loadMealsAsync());
   }, [dispatch]);
+
+  const [cardLimit, setCardLimit] = useState(CARDS_AT_A_TIME);
+  const listEnd = useRef<HTMLDivElement>(null);
+  const hasMoreCards = countries.length > cardLimit;
+
+  // Draw more cards well before the end of the list is scrolled to
+  useEffect(() => {
+    if (!hasMoreCards || !listEnd.current) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) {
+        startTransition(() => setCardLimit(limit => limit + CARDS_AT_A_TIME));
+      }
+    }, { rootMargin: "1500px" });
+    observer.observe(listEnd.current);
+    return () => observer.disconnect();
+  }, [hasMoreCards, cardLimit]);
 
   const statusOptions: { value: StatusFilter; label: string }[] = [
     { value: "all", label: `All ${progress.total}` },
@@ -110,11 +129,12 @@ export const WorldView = () => {
         <Grid item xs={12}>
           <Typography variant="body2">Showing {countries.length} of {progress.total} countries</Typography>
         </Grid>
-        {countries.map(c => (
+        {countries.slice(0, cardLimit).map(c => (
           <Grid container item xs={12} sm={6} md={4} lg={3} alignItems="stretch" key={c.code}>
             <CountryCard {...c} />
           </Grid>
         ))}
+        {hasMoreCards && <Grid item xs={12} ref={listEnd} />}
       </Grid>
     </Grid>
   );

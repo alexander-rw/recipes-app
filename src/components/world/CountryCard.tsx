@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Box, Button, Card, CardContent, Divider, Stack, Typography } from "@mui/material";
 import { CountryProgress } from "../../features/world/worldSlice";
 import { flagEmoji } from "../../features/world/countries";
@@ -31,7 +32,7 @@ const MealRow = ({ meal }: { meal: Meal }) => {
   );
 };
 
-export const CountryCard = (country: CountryProgress) => (
+export const CountryCard = memo((country: CountryProgress) => (
   <Card
     variant="outlined"
     id={`country-${country.code}`}
@@ -57,4 +58,4 @@ export const CountryCard = (country: CountryProgress) => (
       )}
     </CardContent>
   </Card>
-);
+));

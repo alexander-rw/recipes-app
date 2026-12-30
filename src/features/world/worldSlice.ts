@@ -37,7 +37,9 @@ export interface ProgressCount {
 
 export const loadMealsAsync = createAsyncThunk(
   'world/loadMeals',
-  async (): Promise<Meal[]> => (await getRequiredJson<{ meals: Meal[] }>(mealsUrl)).meals
+  async (): Promise<Meal[]> => (await getRequiredJson<{ meals: Meal[] }>(mealsUrl)).meals,
+  // Once is enough: they're fetched before the tab is opened, and it asks again when it is
+  { condition: (_, { getState }) => !(getState() as RootState).world.isLoaded }
 );
 
 export const worldSlice = createSlice({
