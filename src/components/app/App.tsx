@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { BeanHeader } from "../beanheader/BeanHeader";
+import { CatHeader, preloadCats } from "../catheader/CatHeader";
 import { RecipeList } from "../recipes/RecipeList";
 import CssBaseline from '@mui/material/CssBaseline';
 import Grid from '@mui/material/Grid';
@@ -58,6 +58,7 @@ export const App = () => {
       // If this fails, opening the tab tries again
       loadWorldView().catch(() => {});
       loadPlacesView().catch(() => {});
+      preloadCats();
     }, PRELOAD_DELAY_MS);
     return () => window.clearTimeout(timer);
   }, [isDisplay]);
@@ -94,7 +95,7 @@ export const App = () => {
         <CssBaseline />
         <Container maxWidth="xl">
           <Grid container spacing={{ xs: 3, md: 8 }}>
-            <BeanHeader />
+            <CatHeader view={view} />
             <Grid item xs={12} sx={{ pt: "0 !important" }}>
               <Tabs
                 value={view}
